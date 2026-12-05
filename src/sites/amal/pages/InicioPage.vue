@@ -150,7 +150,7 @@ const counterCol = computed(() => `col-md-${12 / Math.max(counters.value.length,
 
 onMounted(async () => {
 try {
-const response = await HTTPClient.get(url({ type: 'u', url: 'saude/publicsite/stats/' }))
+const response = await HTTPClient.get(url({ type: 'u', url: 'health/publicsite/stats/' }))
 stats.value = response.data && typeof response.data === 'object' ? response.data : null
 } catch {
 stats.value = null

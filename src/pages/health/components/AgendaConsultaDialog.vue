@@ -325,9 +325,9 @@ const canBookNow = computed(() => !isEditMode.value && User.can('check_in_agenda
 
 const step = ref(1)
 
-const pacienteSelectUrl = url({ type: 'u', url: 'saude/pacientes', params: { select: 'true' } })
+const pacienteSelectUrl = url({ type: 'u', url: 'health/pacientes', params: { select: 'true' } })
 const especialidadeSelectUrl = url({ type: 'u', url: 'hr/specialtys/', params: { select: 'true' } })
-const consultorioSelectUrl = url({ type: 'u', url: 'saude/consultorios', params: { select: 'true' } })
+const consultorioSelectUrl = url({ type: 'u', url: 'health/consultorios', params: { select: 'true' } })
 
 const estadoOptions = [
   { label: tdc('Scheduled'), value: 'marcada' },
@@ -447,7 +447,7 @@ async function loadMedicos() {
   try {
     const { data } = await HTTPAuth.get(url({
       type: 'u',
-      url: 'saude/agendas/booking_options/',
+      url: 'health/agendas/booking_options/',
       params: { branch: form.branch || undefined },
     }))
     branchOptions.value = data.branches || []
@@ -533,7 +533,7 @@ async function loadGeralHours () {
   try {
     const { data } = await HTTPAuth.get(url({
       type: 'u',
-      url: 'saude/agendas/booking_slots/',
+      url: 'health/agendas/booking_slots/',
       params: { branch: form.branch || undefined, data: form.data.replace(/\//g, '-') },
     }))
     geralHours.value = data.branch
@@ -569,7 +569,7 @@ async function buildSlots() {
     // 08:00-17:00 - and the doctor's busy times in any branch
     const { data } = await HTTPAuth.get(url({
       type: 'u',
-      url: 'saude/agendas/booking_slots/',
+      url: 'health/agendas/booking_slots/',
       params: { branch: form.branch || undefined, medico: form.medico, data: iso, exclude: props.editId || undefined },
     }))
     slotSource.value = data.source
@@ -629,7 +629,7 @@ function closestDuracao(mins) {
 async function loadForEdit(id) {
   loadingEdit.value = true
   try {
-    const { data } = await HTTPAuth.get(url({ type: 'u', url: `saude/agendas/${id}/` }))
+    const { data } = await HTTPAuth.get(url({ type: 'u', url: `health/agendas/${id}/` }))
 
     form.paciente = data.paciente?.value || data.paciente?.id
     form.especialidade = data.especialidade?.value || data.especialidade?.id || null
@@ -727,11 +727,11 @@ async function save() {
 
     let result
     if (isEditMode.value) {
-      const { data } = await HTTPAuth.patch(url({ type: 'u', url: `saude/agendas/${props.editId}/` }), payload)
+      const { data } = await HTTPAuth.patch(url({ type: 'u', url: `health/agendas/${props.editId}/` }), payload)
       result = data
     } else if (form.branch && String(form.branch) !== String(User.Branch?.id)) {
       // another branch of the clinic (book_other_branch_agenda)
-      const { data } = await HTTPAuth.post(url({ type: 'u', url: 'saude/agendas/book_other_branch/' }), {
+      const { data } = await HTTPAuth.post(url({ type: 'u', url: 'health/agendas/book_other_branch/' }), {
         ...payload, branch: form.branch,
       })
       result = data

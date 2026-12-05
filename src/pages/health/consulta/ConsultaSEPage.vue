@@ -178,7 +178,7 @@ async function loadIntake() {
   intakeError.value = null
   if (isEdit.value || !patientId.value) return
   try {
-    const { data } = await HTTPAuth.get(url({ type: 'u', url: 'saude/consultas/intake/', params: { paciente: patientId.value } }))
+    const { data } = await HTTPAuth.get(url({ type: 'u', url: 'health/consultas/intake/', params: { paciente: patientId.value } }))
     intake.value = data
   } catch (error) {
     // e.g. professional_required: this user has no employee record here

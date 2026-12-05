@@ -164,7 +164,7 @@ async function runResultAction (action, body = {}) {
   running.value = action
   try {
     await HTTPAuth.post(
-      url({ type: 'u', url: `saude/resultadoexamemedicos/${schema.value.result.id}/${action}/` }), body
+      url({ type: 'u', url: `health/resultadoexamemedicos/${schema.value.result.id}/${action}/` }), body
     )
     await load()
     emit('changed', action)
@@ -203,7 +203,7 @@ function referenceText (ref) {
 function formatDate (iso) { return ds(iso) || '-' }
 
 function endpoint (suffix) {
-  return url({ type: 'u', url: `saude/itempedidoexamemedicos/${props.itemId}/${suffix}/` })
+  return url({ type: 'u', url: `health/itempedidoexamemedicos/${props.itemId}/${suffix}/` })
 }
 
 function applySchema (data) {

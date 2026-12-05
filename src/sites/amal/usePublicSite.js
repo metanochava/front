@@ -36,12 +36,12 @@ function loadList (name, path) {
   return pending[name]
 }
 
-const loadExams = () => loadList('exams', 'saude/publicsite/exams/')
-const loadConsultations = () => loadList('consultations', 'saude/publicsite/consultations/')
+const loadExams = () => loadList('exams', 'health/publicsite/exams/')
+const loadConsultations = () => loadList('consultations', 'health/publicsite/consultations/')
 
-const getExam = async (id) => (await HTTPClient.get(url({ type: 'u', url: `saude/publicsite/exams/${id}/` }))).data
+const getExam = async (id) => (await HTTPClient.get(url({ type: 'u', url: `health/publicsite/exams/${id}/` }))).data
 const getConsultation = async (key) =>
-  (await HTTPClient.get(url({ type: 'u', url: `saude/publicsite/consultations/${key}/` }))).data
+  (await HTTPClient.get(url({ type: 'u', url: `health/publicsite/consultations/${key}/` }))).data
 
 // a price as the site shows it (the clinic's currency is MZN)
 function formatPrice (value) {

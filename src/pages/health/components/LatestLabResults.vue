@@ -117,7 +117,7 @@ async function load () {
   if (!props.pacienteId) return
   loading.value = true
   try {
-    const { data } = await HTTPAuth.get(url({ type: 'u', url: `saude/pacientes/${props.pacienteId}/lab_summary/` }))
+    const { data } = await HTTPAuth.get(url({ type: 'u', url: `health/pacientes/${props.pacienteId}/lab_summary/` }))
     summary.value = data
   } finally {
     loading.value = false

@@ -108,7 +108,7 @@ async function load () {
   if (!props.pacienteId) return
   loading.value = true
   try {
-    const { data } = await HTTPAuth.get(url({ type: 'u', url: 'saude/dadovitals/history/', params: { paciente: props.pacienteId } }))
+    const { data } = await HTTPAuth.get(url({ type: 'u', url: 'health/dadovitals/history/', params: { paciente: props.pacienteId } }))
     points.value = data.points || []
     units.value = data.units || {}
     limit.value = data.limit || 100

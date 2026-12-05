@@ -60,7 +60,7 @@ async function loadValues () {
   if (!props.modelValue || !props.file?.id) return
   loadingValues.value = true
   try {
-    const { data } = await HTTPAuth.get(apiUrl({ type: 'u', url: `saude/resultadoexamemedicos/${props.file.id}/exam_values/` }))
+    const { data } = await HTTPAuth.get(apiUrl({ type: 'u', url: `health/resultadoexamemedicos/${props.file.id}/exam_values/` }))
     values.value = data
   } catch {
     // the error was already shown by the HTTP funnel: only the file stays

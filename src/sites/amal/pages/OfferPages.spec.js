@@ -21,12 +21,12 @@ const EXAMS = [
   { id: 'e1', code: 'HEM', name: 'Blood count', type: 'Laboratory', class: 'Haematology', price: '900.00' },
   { id: 'e2', code: 'RX', name: 'X-ray', type: 'Imaging', class: 'Radiology', price: null },
 ]
-replies['saude/publicsite/exams/'] = EXAMS
-replies['saude/publicsite/exams/e1/'] = {
+replies['health/publicsite/exams/'] = EXAMS
+replies['health/publicsite/exams/e1/'] = {
   ...EXAMS[0], preparation: '8h fast', sample: 'Blood', result_hours: 24, images: [],
   includes: [{ name: 'Blood count', quantity: '1', total: '800.00' }, { name: 'Tube', quantity: '2', total: '100.00' }],
 }
-replies['saude/publicsite/consultations/c1/'] = {
+replies['health/publicsite/consultations/c1/'] = {
   key: 'c1', title: 'Cardiology', general: false, price: '3000.00', includes: [], images: [],
   doctors: [{ id: 'd1', name: 'Ana Doctor', specialties: [{ id: 'c1', title: 'Cardiology' }] }],
 }

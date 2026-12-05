@@ -268,7 +268,7 @@ async function fetchItensReceita() {
   if (!receitaId) return
 
   const { data } = await HTTPAuth.get(
-    url({ type: 'u', url: 'saude/itemreceitas/', params: { receita: receitaId, page_size: 200 } })
+    url({ type: 'u', url: 'health/itemreceitas/', params: { receita: receitaId, page_size: 200 } })
   )
   itensReceita.value = data.results || data
 }

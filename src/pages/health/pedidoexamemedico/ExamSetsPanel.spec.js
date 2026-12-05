@@ -69,7 +69,7 @@ describe('ExamSetsPanel', () => {
     expect(w.findAll('[data-test="exam-set-remove"]')).toHaveLength(1)   // only "Mine"
     await w.find('[data-test="exam-set-remove"]').trigger('click')
     await flushPromises()
-    expect(http.delete.mock.calls[0][0]).toBe('saude/examsets/s2/')
+    expect(http.delete.mock.calls[0][0]).toBe('health/examsets/s2/')
   })
 
   it('saves the request\'s exams as a personal set', async () => {
@@ -117,7 +117,7 @@ describe('ExamSetsPanel', () => {
     await w.find('[data-test="exam-set-save"]').trigger('click')
     await flushPromises()
 
-    expect(http.patch.mock.calls[0][0]).toBe('saude/examsets/s2/')
+    expect(http.patch.mock.calls[0][0]).toBe('health/examsets/s2/')
     expect(http.patch.mock.calls[0][1]).toEqual({ name: 'Mine renamed', exams: ['x2', 'x1'] })
   })
 })

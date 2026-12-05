@@ -386,7 +386,7 @@ export default defineComponent({
       slotsLoading.value = true
       try {
         const response = await HTTPClient.get(
-          url({ type: "u", url: "saude/publicbooking/availability/", params: { doctor: form.doctor, date: form.date, branch: form.branch || undefined } })
+          url({ type: "u", url: "health/publicbooking/availability/", params: { doctor: form.doctor, date: form.date, branch: form.branch || undefined } })
         )
         const list = validSlots(response.data)
         if (list === null) slotsError.value = true
@@ -460,7 +460,7 @@ export default defineComponent({
         // POST saude/publicbooking/requests/: holds the slot; the clinic calls
         // to confirm (the request becomes an appointment when staff confirm it)
         const response = await HTTPClient.post(
-          url({ type: "u", url: "saude/publicbooking/requests/" }),
+          url({ type: "u", url: "health/publicbooking/requests/" }),
           { ...form, branch: form.branch || "", specialty: form.specialty || "", website: form.website || "" }
         )
 

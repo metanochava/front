@@ -188,14 +188,14 @@ const canOpenRecord = computed(() => can('view_medico'))
 const medicoId = computed(() => medico.value?.id || internalProfile.value?.medico_id)
 
 function profileUrl () {
-  return url({ type: 'u', url: `saude/doctorprofile/${employeeId.value}/`, params: { scope: scope.value } })
+  return url({ type: 'u', url: `health/doctorprofile/${employeeId.value}/`, params: { scope: scope.value } })
 }
 
 async function loadRating () {
   ratingLoading.value = true
   try {
     if (isPublic.value) {
-      const { data } = await HTTPClient.get(url({ type: 'u', url: 'saude/publicbooking/rating/', params: { doctor: props.publicDoctor.id, scope: scope.value } }))
+      const { data } = await HTTPClient.get(url({ type: 'u', url: 'health/publicbooking/rating/', params: { doctor: props.publicDoctor.id, scope: scope.value } }))
       rating.value = data
     } else {
       const { data } = await HTTPAuth.get(profileUrl())

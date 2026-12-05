@@ -379,7 +379,7 @@ const portal = ref({ portal: false })
 onMounted(async () => {
   if (!User.Entity?.id) return
   try {
-    const { data } = await HTTPAuth.get(url({ type: 'u', url: 'saude/me/status/' }))
+    const { data } = await HTTPAuth.get(url({ type: 'u', url: 'health/me/status/' }))
     portal.value = data || { portal: false }
   } catch {
     portal.value = { portal: false }

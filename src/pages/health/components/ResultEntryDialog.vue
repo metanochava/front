@@ -71,7 +71,7 @@ async function load () {
   if (!pacienteId.value) return
   loading.value = true
   try {
-    const { data } = await HTTPAuth.get(url({ type: 'u', url: `saude/pacientes/${pacienteId.value}/exam_requests/` }))
+    const { data } = await HTTPAuth.get(url({ type: 'u', url: `health/pacientes/${pacienteId.value}/exam_requests/` }))
     requests.value = Array.isArray(data) ? data : (data?.results || [])
   } finally {
     loading.value = false

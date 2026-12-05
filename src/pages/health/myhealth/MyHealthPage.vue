@@ -233,7 +233,7 @@ const trendChart = computed(() => labChartData(trend.value, formatDate))
 const trendOptions = computed(() => labChartOptions(trend.value))
 
 function me (section, params = {}) {
-  return url({ type: 'u', url: `saude/me/${section}/`, params })
+  return url({ type: 'u', url: `health/me/${section}/`, params })
 }
 function formatDate (iso) { return ds(iso) || '-' }
 function referenceText (ref) {

@@ -235,7 +235,7 @@ async function loadFolders () {
   folders.value = []
   const paciente = Pedidoexamemedico.row?.patient_id
   if (!paciente) return
-  const { data } = await HTTPAuth.get(url({ type: 'u', url: 'saude/resultadoexamemedicos/folders/', params: { paciente } }))
+  const { data } = await HTTPAuth.get(url({ type: 'u', url: 'health/resultadoexamemedicos/folders/', params: { paciente } }))
   folders.value = Array.isArray(data) ? data : []
 }
 
@@ -267,7 +267,7 @@ async function loadDetails (items) {
   await Promise.all((items || []).filter((item) => item.resultado?.id).map(async (item) => {
     const id = item.resultado.id
     try {
-      const { data } = await HTTPAuth.get(url({ type: 'u', url: `saude/resultadoexamemedicos/${id}/exam_values/` }))
+      const { data } = await HTTPAuth.get(url({ type: 'u', url: `health/resultadoexamemedicos/${id}/exam_values/` }))
       details[id] = data
     } catch {
       // already shown by the HTTP funnel: the modal keeps the basic fields
@@ -308,7 +308,7 @@ async function saveReport (item) {
   saving.value = item.id
   errors[item.id] = {}
   try {
-    await HTTPAuth.post(url({ type: 'u', url: `saude/itempedidoexamemedicos/${item.id}/record_report/` }), body)
+    await HTTPAuth.post(url({ type: 'u', url: `health/itempedidoexamemedicos/${item.id}/record_report/` }), body)
     await reload()
   } catch (error) {
     // field errors stay on their fields; the message goes through the normal
@@ -337,7 +337,7 @@ function canRun (action, item) {
 async function runResultAction (item, action) {
   running.value = `${action}-${item.id}`
   try {
-    await HTTPAuth.post(url({ type: 'u', url: `saude/resultadoexamemedicos/${item.resultado.id}/${action}/` }))
+    await HTTPAuth.post(url({ type: 'u', url: `health/resultadoexamemedicos/${item.resultado.id}/${action}/` }))
     await reload()
   } finally {
     running.value = null

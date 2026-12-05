@@ -70,7 +70,7 @@ async function load () {
   if (!props.itemId) return
   loading.value = true
   try {
-    const { data } = await HTTPAuth.get(url({ type: 'u', url: `saude/itempedidoexamemedicos/${props.itemId}/trail/` }))
+    const { data } = await HTTPAuth.get(url({ type: 'u', url: `health/itempedidoexamemedicos/${props.itemId}/trail/` }))
     events.value = data || []
   } finally {
     loading.value = false

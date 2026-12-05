@@ -247,7 +247,7 @@ const validating = ref(false)
 async function validate () {
   validating.value = true
   try {
-    await HTTPAuth.post(url({ type: 'u', url: `saude/resultadoexamemedicos/${Resultadoexamemedico.form.id}/validate/` }), {})
+    await HTTPAuth.post(url({ type: 'u', url: `health/resultadoexamemedicos/${Resultadoexamemedico.form.id}/validate/` }), {})
     await Resultadoexamemedico.getById(Resultadoexamemedico.form.id, { force: true })
   } finally {
     validating.value = false

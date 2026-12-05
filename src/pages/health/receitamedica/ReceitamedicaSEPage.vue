@@ -390,7 +390,7 @@ async function prefillFor(medicamentoId) {
   defaultsSource.value = null
   if (!medicamentoId) return
   try {
-    const { data } = await HTTPAuth.get(url({ type: 'u', url: `saude/medicamentos/${medicamentoId}/prescription_defaults/` }))
+    const { data } = await HTTPAuth.get(url({ type: 'u', url: `health/medicamentos/${medicamentoId}/prescription_defaults/` }))
     if (String(item.value.medicamento) !== String(medicamentoId)) return   // changed meanwhile
     for (const field of ['dosagem', 'quantidade']) {
       const current = item.value[field] || ''
@@ -443,7 +443,7 @@ async function saveMedicamento() {
     const { data } = await HTTPAuth.post(
       url({
         type: 'u',
-        url: 'saude/medicamentos/'
+        url: 'health/medicamentos/'
       }),
       medicamento.value
     )
@@ -481,7 +481,7 @@ async function saveReceita() {
     const receitaRes = await HTTPAuth.post(
       url({
         type: 'u',
-        url: 'saude/receitamedicas/'
+        url: 'health/receitamedicas/'
       }),
       {
         paciente: Paciente.row.id
@@ -494,7 +494,7 @@ async function saveReceita() {
       await HTTPAuth.post(
         url({
           type: 'u',
-          url: 'saude/itemreceitas/'
+          url: 'health/itemreceitas/'
         }),
         {
           receita: receita.data.id,

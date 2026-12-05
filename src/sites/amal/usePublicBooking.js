@@ -22,7 +22,7 @@ let pendingBranches = null
 function loadBranches () {
   if (state.branches.length) return Promise.resolve(state.branches)
   if (pendingBranches) return pendingBranches
-  pendingBranches = HTTPClient.get(url({ type: 'u', url: 'saude/publicbooking/branches/' }))
+  pendingBranches = HTTPClient.get(url({ type: 'u', url: 'health/publicbooking/branches/' }))
     .then(response => {
       state.branches = Array.isArray(response.data) ? response.data : []
       return state.branches
@@ -37,7 +37,7 @@ function loadDoctors () {
   if (pending) return pending
 
   state.loading = true
-  pending = HTTPClient.get(url({ type: 'u', url: 'saude/publicbooking/doctors/' }))
+  pending = HTTPClient.get(url({ type: 'u', url: 'health/publicbooking/doctors/' }))
     .then(response => {
       state.error = !Array.isArray(response.data)
       state.doctors = Array.isArray(response.data) ? response.data : []

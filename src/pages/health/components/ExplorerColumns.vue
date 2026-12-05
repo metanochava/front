@@ -84,7 +84,7 @@ async function loadContents (folderId) {
   try {
     const { data } = await HTTPAuth.get(url({
       type: 'u',
-      url: 'saude/resultadoexamemedicos/explorer/',
+      url: 'health/resultadoexamemedicos/explorer/',
       params: { pai: folderId || undefined, paciente: props.paciente }
     }))
     const rows = data?.data || data || []
