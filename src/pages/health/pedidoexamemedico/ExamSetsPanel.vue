@@ -162,7 +162,7 @@ const scopeOptions = computed(() => [
   { value: 'entity', label: tdc('For the whole clinic') }
 ])
 
-const endpoint = (id) => url({ type: 'u', url: id ? `saude/examsets/${id}/` : 'saude/examsets/' })
+const endpoint = (id) => url({ type: 'u', url: id ? `health/examsets/${id}/` : 'health/examsets/' })
 
 async function load () {
   if (!canList.value) return

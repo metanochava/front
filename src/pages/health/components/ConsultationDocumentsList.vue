@@ -76,12 +76,12 @@ const props = defineProps({
 const User = useUserStore()
 
 const DOCUMENT_SECTIONS = [
-  { key: 'receitamedica', label: 'Prescriptions', icon: 'medication', endpoint: 'saude/receitamedicas/', store: useReceitamedicaStore },
-  { key: 'atestadomedico', label: 'Medical certificates', icon: 'description', endpoint: 'saude/atestadomedicos/', store: useAtestadomedicoStore },
-  { key: 'guiatransferencia', label: 'Referrals', icon: 'forward_to_inbox', endpoint: 'saude/guiatransferencias/', store: useGuiatransferenciaStore },
-  { key: 'relatoriomedico', label: 'Medical reports', icon: 'summarize', endpoint: 'saude/relatoriomedicos/', store: useRelatoriomedicoStore },
-  { key: 'clinicalsummary', label: 'Clinical summaries', icon: 'summarize', endpoint: 'saude/clinicalsummaries/', store: useClinicalsummaryStore },
-  { key: 'pedidoexamemedico', label: 'Exam requests', icon: 'biotech', endpoint: 'saude/pedidoexamemedicos/', store: usePedidoexamemedicoStore },
+  { key: 'receitamedica', label: 'Prescriptions', icon: 'medication', endpoint: 'health/receitamedicas/', store: useReceitamedicaStore },
+  { key: 'atestadomedico', label: 'Medical certificates', icon: 'description', endpoint: 'health/atestadomedicos/', store: useAtestadomedicoStore },
+  { key: 'guiatransferencia', label: 'Referrals', icon: 'forward_to_inbox', endpoint: 'health/guiatransferencias/', store: useGuiatransferenciaStore },
+  { key: 'relatoriomedico', label: 'Medical reports', icon: 'summarize', endpoint: 'health/relatoriomedicos/', store: useRelatoriomedicoStore },
+  { key: 'clinicalsummary', label: 'Clinical summaries', icon: 'summarize', endpoint: 'health/clinicalsummaries/', store: useClinicalsummaryStore },
+  { key: 'pedidoexamemedico', label: 'Exam requests', icon: 'biotech', endpoint: 'health/pedidoexamemedicos/', store: usePedidoexamemedicoStore },
 ]
 
 const sections = ref([])

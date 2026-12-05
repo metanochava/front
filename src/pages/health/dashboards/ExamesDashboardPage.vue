@@ -92,7 +92,7 @@ onMounted(async () => {
   try {
     const { data: response } = await HTTPAuth.get(url({
       type: 'u',
-      url: 'saude/dashboard_exames',
+      url: 'health/dashboard_exames',
     }))
     data.value = response
   } finally {

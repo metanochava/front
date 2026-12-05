@@ -621,7 +621,7 @@ function isFavourite(exame) {
 async function loadFavourites() {
   if (!can.value.listFavourites) return
 
-  const { data } = await HTTPAuth.get(url({ type: 'u', url: 'saude/favouriteexams/' }))
+  const { data } = await HTTPAuth.get(url({ type: 'u', url: 'health/favouriteexams/' }))
   const map = {}
   for (const row of Array.isArray(data) ? data : []) {
     // READ shape {id, value, label} or the plain id
@@ -638,9 +638,9 @@ async function toggleFavourite(exame) {
   try {
     const favouriteId = favourites.value[String(exame.id)]
     if (favouriteId) {
-      await HTTPAuth.delete(url({ type: 'u', url: `saude/favouriteexams/${favouriteId}/` }))
+      await HTTPAuth.delete(url({ type: 'u', url: `health/favouriteexams/${favouriteId}/` }))
     } else {
-      await HTTPAuth.post(url({ type: 'u', url: 'saude/favouriteexams/' }), { exame: exame.id })
+      await HTTPAuth.post(url({ type: 'u', url: 'health/favouriteexams/' }), { exame: exame.id })
     }
   } finally {
     // the list is shared: re-read it, whoever else changed it meanwhile
@@ -672,7 +672,7 @@ async function savePedido () {
       await HTTPAuth.post(
         url({
           type: 'u',
-          url: 'saude/itempedidoexamemedicos/'
+          url: 'health/itempedidoexamemedicos/'
         }),
         {
           pedido: pedidoId,
@@ -697,7 +697,7 @@ async function loadCatalogo() {
     const { data } = await HTTPAuth.get(
       url({
         type: 'u',
-        url: 'saude/catalogoexames/'
+        url: 'health/catalogoexames/'
       })
     )
 

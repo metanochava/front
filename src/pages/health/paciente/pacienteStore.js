@@ -58,7 +58,7 @@ export const usePacienteStore = createBaseStore(
           }
 
           const { data } = await HTTPAuth.post(
-            url({ type: 'u', url: 'saude/pacientes/register/' }),
+            url({ type: 'u', url: 'health/pacientes/register/' }),
             fd,
             { headers: { 'Content-Type': 'multipart/form-data' } }
           )

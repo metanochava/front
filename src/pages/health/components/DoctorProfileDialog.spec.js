@@ -74,7 +74,7 @@ describe('DoctorProfileDialog - public site', () => {
     expect(w.text()).toContain('Family medicine.')
     expect(w.text()).toContain('Very attentive')
     expect(w.text()).not.toContain('Signature and stamp')
-    expect(httpClient.get.mock.calls[0][0]).toContain('saude/publicbooking/rating/')
+    expect(httpClient.get.mock.calls[0][0]).toContain('health/publicbooking/rating/')
     expect(httpAuth.get).not.toHaveBeenCalled()
     expect(fetchPage).not.toHaveBeenCalled()
   })
@@ -92,7 +92,7 @@ describe('DoctorProfileDialog - app', () => {
   it('without HR or doctor permissions shows the public profile, no error', async () => {
     const w = await open({ employee: { id: 'e1' } })
 
-    expect(httpAuth.get.mock.calls[0][0]).toContain('saude/doctorprofile/e1/')
+    expect(httpAuth.get.mock.calls[0][0]).toContain('health/doctorprofile/e1/')
     expect(w.text()).toContain('Ana Cossa')
     expect(w.text()).toContain('Matola')
     expect(w.text()).toContain('Very attentive')

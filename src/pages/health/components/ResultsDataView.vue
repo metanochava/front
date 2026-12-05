@@ -66,7 +66,7 @@ async function load (next = 1) {
   try {
     const { data } = await HTTPAuth.get(url({
       type: 'u',
-      url: 'saude/resultadoexamemedicos/data/',
+      url: 'health/resultadoexamemedicos/data/',
       params: { paciente: props.paciente, search: props.search || undefined, page: next, page_size: PAGE_SIZE }
     }))
     rows.value = next === 1 ? (data.results || []) : [...rows.value, ...(data.results || [])]

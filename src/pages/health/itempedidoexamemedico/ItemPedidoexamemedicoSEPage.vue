@@ -690,7 +690,7 @@ async function saveTipo() {
   try {
     const created = await createWithStoreOrHttp(
       Tipoexamemedico,
-      'saude/tipoexamemedicos/',
+      'health/tipoexamemedicos/',
       tipoForm.value
     )
 
@@ -712,7 +712,7 @@ async function saveClasse() {
   try {
     const created = await createWithStoreOrHttp(
       Classeexamemedico,
-      'saude/classeexamemedicos/',
+      'health/classeexamemedicos/',
       classeForm.value
     )
 
@@ -734,7 +734,7 @@ async function saveExame() {
   try {
     const created = await createWithStoreOrHttp(
       Examemedico,
-      'saude/examemedicos/',
+      'health/examemedicos/',
       exameForm.value
     )
 
@@ -758,7 +758,7 @@ async function savePedido() {
 
     const pedidoCriado = await createWithStoreOrHttp(
       Pedidoexamemedico,
-      'saude/pedidoexamemedicos/',
+      'health/pedidoexamemedicos/',
       {
         paciente,
         informacao_clinica: pedido.value.informacao_clinica,
@@ -771,7 +771,7 @@ async function savePedido() {
     for (const item of items.value) {
       await createWithStoreOrHttp(
         Itempedidoexamemedico,
-        'saude/itempedidoexamemedicos/',
+        'health/itempedidoexamemedicos/',
         {
           pedido: pedidoId,
           exame: item.exame,

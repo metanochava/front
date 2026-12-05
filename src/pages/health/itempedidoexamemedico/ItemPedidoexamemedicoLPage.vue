@@ -60,7 +60,7 @@ function onRunAction (action, row) {
       cancel: true,
       prompt: { model: '', type: 'textarea', label: tdc('Reason'), isValid: (v) => !!v?.trim() }
     }).onOk(async (reason) => {
-      await HTTPAuth.post(url({ type: 'u', url: `saude/itempedidoexamemedicos/${row.id}/reject_sample/` }), { reason })
+      await HTTPAuth.post(url({ type: 'u', url: `health/itempedidoexamemedicos/${row.id}/reject_sample/` }), { reason })
       reload()
     })
   }
@@ -72,7 +72,7 @@ function onRunAction (action, row) {
       cancel: true,
       prompt: { model: '', type: 'textarea', label: tdc('Reason'), isValid: (v) => !!v?.trim() }
     }).onOk(async (reason) => {
-      await HTTPAuth.post(url({ type: 'u', url: `saude/itempedidoexamemedicos/${row.id}/cancel/` }), { reason })
+      await HTTPAuth.post(url({ type: 'u', url: `health/itempedidoexamemedicos/${row.id}/cancel/` }), { reason })
       reload()
     })
   }

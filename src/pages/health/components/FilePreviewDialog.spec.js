@@ -20,7 +20,7 @@ describe('FilePreviewDialog', () => {
     get.mockResolvedValue({ data: { id: 'f1', exam: { name: 'Hemograma' }, date: '2026-10-31T10:00:00Z', revision: 1, validated: false, value: '12', report: 'Normal', observation: null, values: [{ code: 'hb', name: 'Hemoglobin', value: '14.2', unit: 'g/dL' }] } })
     const wrapper = mount(FilePreviewDialog, { props: { modelValue: true, file }, global: { plugins: [Quasar], stubs: { ...stubs, 'q-dialog': { props: ['modelValue'], template: '<div v-if="modelValue" class="dlg"><slot /></div>' } } } })
     await flushPromises()
-    expect(get).toHaveBeenCalledWith('saude/resultadoexamemedicos/f1/exam_values/')
+    expect(get).toHaveBeenCalledWith('health/resultadoexamemedicos/f1/exam_values/')
     // the file is a card; the render is in the second modal, opened by a click
     expect(wrapper.find('[data-test="file-preview-pdf"]').exists()).toBe(false)
     expect(wrapper.find('[data-test="file-preview-thumb-pdf"] iframe').exists()).toBe(true)

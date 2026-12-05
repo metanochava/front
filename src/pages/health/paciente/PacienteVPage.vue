@@ -106,7 +106,7 @@
             <ClinicalListCard
               title="Allergies" add-label="Add allergy" empty-text="No allergy recorded"
               icon="warning" color="negative" highlight
-              model="alergiacorrente" endpoint="saude/alergiacorrentes" :paciente-id="route.params.id"
+              model="alergiacorrente" endpoint="health/alergiacorrentes" :paciente-id="route.params.id"
             />
 
             <!-- ÚLTIMOS SINAIS VITAIS -->
@@ -177,14 +177,14 @@
             <ClinicalListCard
               title="Current Conditions" add-label="Add condition" empty-text="No condition recorded"
               icon="coronavirus" color="warning"
-              model="doencacorrente" endpoint="saude/doencacorrentes" :paciente-id="route.params.id"
+              model="doencacorrente" endpoint="health/doencacorrentes" :paciente-id="route.params.id"
             />
 
             <!-- MEDICAÇÃO CORRENTE: managed in place (ClinicalListCard) -->
             <ClinicalListCard
               title="Current Medication" add-label="Add medication" empty-text="No medication recorded"
               icon="medication_liquid" color="secondary"
-              model="medicacaocorrente" endpoint="saude/medicacaocorrentes" :paciente-id="route.params.id"
+              model="medicacaocorrente" endpoint="health/medicacaocorrentes" :paciente-id="route.params.id"
             />
 
               </div>
@@ -471,7 +471,7 @@ function escapeHtml (value) {
 }
 
 function portalUrl (action) {
-  return url({ type: 'u', url: `saude/pacientes/${Paciente.row?.id}/${action}/` })
+  return url({ type: 'u', url: `health/pacientes/${Paciente.row?.id}/${action}/` })
 }
 
 // after granting / revoking: show the new state at once, then re-read the
@@ -527,7 +527,7 @@ function confirmCancelMarcacao(a) {
     ok: { color: 'negative', label: tdc('Yes, Cancel') },
     persistent: true,
   }).onOk(async () => {
-    await HTTPAuth.patch(url({ type: 'u', url: `saude/agendas/${a.id}/` }), { estado: 'cancelada' })
+    await HTTPAuth.patch(url({ type: 'u', url: `health/agendas/${a.id}/` }), { estado: 'cancelada' })
     await fetchAgendas()
   })
 }
@@ -587,7 +587,7 @@ function openBillingStatus(a) {
 async function runFlow(a, action, message) {
   flowBusy.value = a.id
   try {
-    const { data } = await HTTPAuth.post(url({ type: 'u', url: `saude/agendas/${a.id}/${action}/` }), {})
+    const { data } = await HTTPAuth.post(url({ type: 'u', url: `health/agendas/${a.id}/${action}/` }), {})
     AlertSuccess(tdc(message))
     announceCharge(data?.charge)
     await fetchAgendas()
@@ -662,7 +662,7 @@ async function fetchTimeline() {
   try {
     const { data } = await HTTPAuth.get(url({
       type: 'u',
-      url: 'saude/pacientes/timeline',
+      url: 'health/pacientes/timeline',
       params: { person_id: personId },
     }))
     timeline.data = data.events ?? []
@@ -690,7 +690,7 @@ async function fetchList(section, endpoint, params = {}) {
 }
 
 function fetchConsultas() {
-  return fetchList(consultas, 'saude/consultas')
+  return fetchList(consultas, 'health/consultas')
 }
 async function fetchAgendas() {
   // O filtro automático da API só suporta correspondência exata (não
@@ -700,7 +700,7 @@ async function fetchAgendas() {
   try {
     const { data } = await HTTPAuth.get(url({
       type: 'u',
-      url: 'saude/agendas',
+      url: 'health/agendas',
       params: { paciente: route.params.id, page_size: 30, ordering: '-data' },
     }))
     const rows = data.results ?? data
@@ -720,7 +720,7 @@ async function fetchVitais() {
   try {
     const { data } = await HTTPAuth.get(url({
       type: 'u',
-      url: 'saude/dadovitals',
+      url: 'health/dadovitals',
       params: { paciente: route.params.id, page_size: 1, ordering: '-data,-hora' },
     }))
     const rows = data.results ?? data

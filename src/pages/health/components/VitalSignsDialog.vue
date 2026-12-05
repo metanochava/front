@@ -379,7 +379,7 @@ async function load() {
   loadError.value = null
   loading.value = true
   try {
-    const { data } = await HTTPAuth.get(url({ type: 'u', url: 'saude/dadovitals/intake/', params }))
+    const { data } = await HTTPAuth.get(url({ type: 'u', url: 'health/dadovitals/intake/', params }))
     ctx.value = data
     tipo.value = data.tipo || 'triagem'
   } catch (error) {
@@ -539,8 +539,8 @@ async function save({ print = false } = {}) {
   printing.value = print
   try {
     const { data } = editingId.value
-      ? await HTTPAuth.patch(url({ type: 'u', url: `saude/dadovitals/${editingId.value}/` }), payload())
-      : await HTTPAuth.post(url({ type: 'u', url: 'saude/dadovitals/' }), payload())
+      ? await HTTPAuth.patch(url({ type: 'u', url: `health/dadovitals/${editingId.value}/` }), payload())
+      : await HTTPAuth.post(url({ type: 'u', url: 'health/dadovitals/' }), payload())
     AlertSuccess(editingId.value ? tdc('Vital signs updated.') : tdc('Vital signs recorded.'))
     const recordId = data?.id || editingId.value
     if (print && recordId) {

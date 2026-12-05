@@ -121,7 +121,7 @@ function referenceText (ref) {
 }
 
 function endpoint (suffix, params = {}) {
-  return url({ type: 'u', url: `saude/pacientes/${props.pacienteId}/${suffix}/`, params })
+  return url({ type: 'u', url: `health/pacientes/${props.pacienteId}/${suffix}/`, params })
 }
 
 async function loadParameters () {

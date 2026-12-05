@@ -63,12 +63,12 @@
             <s-select v-if="draft.kind === 'consultation'" v-model="draft.specialty" :api="selectUrl('hr/specialtys')"
                       emit-value map-options clearable :label="tdc('Specialty')"
                       :hint="tdc('Empty: any consultation without a rule of its own')" />
-            <s-select v-if="draft.kind === 'exam'" v-model="draft.exame" :api="selectUrl('saude/examemedicos')"
+            <s-select v-if="draft.kind === 'exam'" v-model="draft.exame" :api="selectUrl('health/examemedicos')"
                       emit-value map-options :label="tdc('Exam')" />
-            <s-select v-if="draft.kind === 'medication'" v-model="draft.medicamento" :api="selectUrl('saude/medicamentos')"
+            <s-select v-if="draft.kind === 'medication'" v-model="draft.medicamento" :api="selectUrl('health/medicamentos')"
                       emit-value map-options :label="tdc('Medicine')" />
           </template>
-          <s-select v-else v-model="draft.exame" :api="selectUrl('saude/examemedicos')" emit-value map-options
+          <s-select v-else v-model="draft.exame" :api="selectUrl('health/examemedicos')" emit-value map-options
                     :label="tdc('Exam')" />
 
           <s-select v-model="draft.product_id" :api="selectUrl('catalog/products')" emit-value map-options
@@ -98,10 +98,10 @@ const User = useUserStore()
 const can = perm => User.can(perm)
 
 const ENDPOINTS = {
-  rules: 'saude/clinicalbillingrules/',
-  materials: 'saude/exammaterialrules/',
-  charges: 'saude/clinicalcharges/',
-  consumptions: 'saude/materialconsumptions/'
+  rules: 'health/clinicalbillingrules/',
+  materials: 'health/exammaterialrules/',
+  charges: 'health/clinicalcharges/',
+  consumptions: 'health/materialconsumptions/'
 }
 
 const TABS = [['rules', 'list_clinicalbillingrule'], ['materials', 'list_exammaterialrule'],

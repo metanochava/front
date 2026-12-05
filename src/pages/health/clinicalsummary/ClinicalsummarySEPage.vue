@@ -136,7 +136,7 @@ async function fill () {
   filling.value = true
   try {
     const { data } = await HTTPAuth.get(url({
-      type: 'u', url: 'saude/clinicalsummaries/draft/', params: { paciente: Paciente.row.id },
+      type: 'u', url: 'health/clinicalsummaries/draft/', params: { paciente: Paciente.row.id },
     }))
     for (const section of SECTIONS) Clinicalsummary.form[section.key] = data[section.key] || ''
   } finally {

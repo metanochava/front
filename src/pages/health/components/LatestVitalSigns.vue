@@ -156,7 +156,7 @@ async function load() {
   try {
     const { data } = await HTTPAuth.get(url({
       type: 'u',
-      url: 'saude/dadovitals',
+      url: 'health/dadovitals',
       params: { paciente: props.pacienteId, page_size: 1, ordering: '-created_at' }
     }))
     record.value = (data?.results ?? data ?? [])[0] || null
