@@ -15,8 +15,8 @@
 // lado, os dashboards de notifications/django_resaas/hr (agora com
 // <app>/dashboard.py real no motor novo - ver django_resaas commit
 // que introduziu notifications/dashboard.py, hr/dashboard.py e
-// saas/dashboard.py). 'saude' fica como estava: sem esse módulo
-// activo para este tenant, mostra "Module 'saude' is not active." -
+// saas/dashboard.py). 'health' fica como estava: sem esse módulo
+// activo para este tenant, mostra "Module 'health' is not active." -
 // comportamento correcto (módulo mesmo não activado), não um erro a
 // corrigir aqui.
 

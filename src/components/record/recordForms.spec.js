@@ -16,7 +16,7 @@ const makeStore = (row = null) => reactive({
   getById: vi.fn(async () => row), save: vi.fn(async () => ({ id: 'x' })),
 })
 const stores = vi.hoisted(() => ({}))
-for (const [path, fn] of [['../../pages/stock/product/productStore', 'useProductStore'], ['../../pages/purchases/supplier/supplierStore', 'useSupplierStore']]) {
+for (const [path, fn] of [['../../pages/catalog/product/productStore', 'useProductStore'], ['../../pages/purchases/supplier/supplierStore', 'useSupplierStore']]) {
   vi.doMock(path, () => ({ [fn]: () => stores[fn] }))
 }
 
@@ -35,11 +35,11 @@ beforeEach(() => { params.value = {} })
 describe('manual add_/change_ pages', () => {
   it('every page of the first batch compiles', async () => {
     const pages = import.meta.glob([
-      '../../pages/vendas/tax/TaxSEPage.vue', '../../pages/vendas/customercontact/CustomercontactSEPage.vue',
-      '../../pages/stock/pricelist/PricelistSEPage.vue', '../../pages/stock/productcategory/ProductcategorySEPage.vue',
-      '../../pages/stock/warehouse/WarehouseSEPage.vue', '../../pages/stock/inventorysetting/InventorysettingSEPage.vue',
-      '../../pages/stock/batch/BatchSEPage.vue', '../../pages/stock/product/ProductSEPage.vue',
-      '../../pages/purchases/supplier/SupplierSEPage.vue', '../../pages/vendas/customer/CustomerSEPage.vue',
+      '../../pages/sales/tax/TaxSEPage.vue', '../../pages/sales/customercontact/CustomercontactSEPage.vue',
+      '../../pages/catalog/pricelist/PricelistSEPage.vue', '../../pages/catalog/productcategory/ProductcategorySEPage.vue',
+      '../../pages/inventory/warehouse/WarehouseSEPage.vue', '../../pages/inventory/inventorysetting/InventorysettingSEPage.vue',
+      '../../pages/inventory/batch/BatchSEPage.vue', '../../pages/catalog/product/ProductSEPage.vue',
+      '../../pages/purchases/supplier/SupplierSEPage.vue', '../../pages/sales/customer/CustomerSEPage.vue',
     ])
     expect(Object.keys(pages)).toHaveLength(10)
     for (const load of Object.values(pages)) expect((await load()).default).toBeTruthy()
@@ -47,7 +47,7 @@ describe('manual add_/change_ pages', () => {
 
   it('product: a service has no stock section; goods do', async () => {
     stores.useProductStore = makeStore()
-    const { default: Page } = await import('../../pages/stock/product/ProductSEPage.vue')
+    const { default: Page } = await import('../../pages/catalog/product/ProductSEPage.vue')
     const w = mount(Page, { global: { plugins: [Quasar], stubs } })
     await flushPromises()
 

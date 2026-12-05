@@ -425,7 +425,7 @@ regista o componente com esse nome:
 ```
 
 ```js
-// frontend da app (ex.: dev/front pages/saude/dashboard/dashboard.js)
+// frontend da app (ex.: dev/front pages/health/dashboard/dashboard.js)
 import { registerDashboardDialog } from 'quasar_resaas'
 registerDashboardDialog('saude.record_vital_signs', VitalSignsDialog)
 ```

@@ -285,7 +285,7 @@ import { defineComponent, reactive, computed, ref, onMounted, watch } from "vue"
 import { date as qdate } from "quasar"
 import { tdc, useUserStore, HTTPClient, url, AlertSuccess, errorCode, parseFieldErrors } from "quasar_resaas"
 import { usePublicBooking } from "../usePublicBooking"
-import DoctorProfileDialog from "../../../pages/saude/components/DoctorProfileDialog.vue"
+import DoctorProfileDialog from "../../../pages/health/components/DoctorProfileDialog.vue"
 
 export default defineComponent({
 

@@ -59,9 +59,10 @@ routes = [
       { path: 'crud', component: CrudPage, name: 'crud_state' },
       { path: 'crud/:module/:model/go', component: CrudPage, name: 'crud_route' },
       ...restRoutes,
-      ...stockRoutes,
+      ...catalogRoutes,
+      ...inventoryRoutes,
       ...saudeRoutes,
-      ...vendasRoutes,
+      ...salesRoutes,
     ],
   },
 ]

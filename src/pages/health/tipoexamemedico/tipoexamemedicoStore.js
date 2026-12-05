@@ -1,0 +1,34 @@
+
+import { /* HTTPAuth, url,*/ createBaseStore } from 'quasar_resaas'
+
+export const useTipoexamemedicoStore = createBaseStore(
+  'tipoexamemedico',
+  { app: 'health', model: 'Tipoexamemedico', url: 'saude/catalogoexames' },
+  {
+    state: () => ({
+
+    }),
+
+    getters: {
+      actual: (state) => state.row,
+    },
+
+    actions: {
+
+    },
+
+    hooks: {
+      beforeLoad() {
+
+      },
+
+      afterLoad(data) {
+        data
+      },
+
+      beforeCreate(form) {
+        form
+      }
+    }
+  }
+)

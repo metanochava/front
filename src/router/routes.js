@@ -1,8 +1,8 @@
 import { restRoutes, authRoutes, docsRoutes } from 'quasar_resaas'
 import {  MainLayout, CrudPage } from 'quasar_resaas'
-import { academicaRoutes } from './../pages/academica/routes'
-import { pedagogicaRoutes } from './../pages/pedagogica/routes'
-import { laboratorioRoutes } from './../pages/laboratorio/routes'
+import { academicaRoutes } from './../pages/academic/routes'
+import { pedagogicaRoutes } from './../pages/pedagogy/routes'
+import { laboratorioRoutes } from './../pages/laboratory/routes'
 
 import { amalSiteRoutes } from 'src/sites/amal/routes'
 import { docodelaSiteRoutes } from 'src/sites/docodela/routes'
@@ -10,23 +10,25 @@ import { portfolioSiteRoutes } from 'src/sites/metano/routes'
 import { mytechSiteRoutes } from 'src/sites/mytech/routes'
 import { resaasSiteRoutes } from 'src/sites/resaas/routes'
 
-import { stockRoutes } from './../pages/stock/routes'
-import { saudeRoutes } from './../pages/saude/routes'
+import { inventoryRoutes } from './../pages/inventory/routes'
+import { catalogRoutes } from './../pages/catalog/routes'
+import { saudeRoutes } from './../pages/health/routes'
 import { hrRoutes } from './../pages/hr/routes'
-import { vendasRoutes } from './../pages/vendas/routes'
-import { farmaciaRoutes } from './../pages/farmacia/routes'
+import { salesRoutes } from './../pages/sales/routes'
+import { farmaciaRoutes } from './../pages/pharmacy/routes'
 import { purchasesRoutes } from './../pages/purchases/routes'
 import { accountingRoutes } from './../pages/accounting/routes'
 import { crmRoutes } from './../pages/crm/routes'
 import { workflowRoutes } from './../pages/workflow/routes'
 import { hospitalityRoutes, hospitalityPublicRoutes } from './../pages/hospitality/routes'
 import { missingFormRoutes } from 'src/components/record/viewRoutes'
-import { farmaciaViews } from './../pages/farmacia/views'
+import { farmaciaViews } from './../pages/pharmacy/views'
 import { crmViews } from './../pages/crm/views'
-import { salesViews } from './../pages/vendas/views'
-import { catalogViews, inventoryViews } from './../pages/stock/views'
+import { salesViews } from './../pages/sales/views'
+import { catalogViews } from './../pages/catalog/views'
+import { inventoryViews } from './../pages/inventory/views'
 import { hrViews } from './../pages/hr/views'
-import { academicaViews } from './../pages/academica/views'
+import { academicaViews } from './../pages/academic/views'
 import { accountingViews } from './../pages/accounting/views'
 import { workflowViews } from './../pages/workflow/views'
 import { purchasesViews } from './../pages/purchases/views'
@@ -39,15 +41,15 @@ import { purchasesViews } from './../pages/purchases/views'
 // system records (outbox, delivery attempts); formdefinition and app, which
 // have their own pages.
 const FORM_SOURCES = [
-  ['farmacia', farmaciaViews], ['crm', crmViews], ['sales', salesViews],
+  ['pharmacy', farmaciaViews], ['crm', crmViews], ['sales', salesViews],
   ['catalog', catalogViews], ['inventory', inventoryViews], ['hr', hrViews],
-  ['academica', academicaViews], ['accounting', accountingViews], ['workflow', workflowViews],
+  ['academic', academicaViews], ['accounting', accountingViews], ['workflow', workflowViews],
   ['purchases', purchasesViews],
   // modules without a views.js, and models listed by a module's own page
   ['hospitality', ['DiningArea', 'DiningTable', 'PrepStation', 'TableRequest', 'TableOrder']],
-  ['pedagogica', ['LessonPlan', 'Lesson', 'Material', 'Assignment', 'Submission', 'CalendarEvent', 'ProgressNote', 'ClassMessage']],
-  ['laboratorio', ['Room', 'Network', 'Workstation', 'Equipment', 'Environment', 'LabSession', 'RemoteAccessSession', 'VirtualLab']],
-  ['academica', ['TimetableSlot', 'PriorSchooling']],
+  ['pedagogy', ['LessonPlan', 'Lesson', 'Material', 'Assignment', 'Submission', 'CalendarEvent', 'ProgressNote', 'ClassMessage']],
+  ['laboratory', ['Room', 'Network', 'Workstation', 'Equipment', 'Environment', 'LabSession', 'RemoteAccessSession', 'VirtualLab']],
+  ['academic', ['TimetableSlot', 'PriorSchooling']],
   ['crm', ['Opportunity']],
   ['workflow', ['WorkflowInstance']],
 ]
@@ -56,7 +58,7 @@ const host = window.location.hostname
 
 // computed once: the module routes, then the add_/change_ routes they lack
 const formRoutesFor = missingFormRoutes(
-  [...restRoutes, ...stockRoutes, ...hrRoutes, ...saudeRoutes, ...vendasRoutes, ...farmaciaRoutes,
+  [...restRoutes, ...catalogRoutes, ...inventoryRoutes, ...hrRoutes, ...saudeRoutes, ...salesRoutes, ...farmaciaRoutes,
     ...purchasesRoutes, ...accountingRoutes, ...crmRoutes, ...workflowRoutes, ...academicaRoutes,
     ...pedagogicaRoutes, ...laboratorioRoutes, ...hospitalityRoutes],
   FORM_SOURCES
@@ -132,10 +134,11 @@ if(siteRoutes.length !== 0 ){
           name: 'crud_route',
         },
         ...restRoutes,
-        ...stockRoutes,
+        ...catalogRoutes,
+        ...inventoryRoutes,
         ...hrRoutes,
         ...saudeRoutes,
-        ...vendasRoutes,
+        ...salesRoutes,
         ...farmaciaRoutes,
         ...purchasesRoutes,
         ...accountingRoutes,

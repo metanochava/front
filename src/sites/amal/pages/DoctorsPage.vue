@@ -133,7 +133,7 @@
 import { defineComponent, computed, ref, onMounted } from "vue"
 import { tdc, useUserStore } from "quasar_resaas"
 import { usePublicBooking } from "../usePublicBooking"
-import DoctorProfileDialog from "../../../pages/saude/components/DoctorProfileDialog.vue"
+import DoctorProfileDialog from "../../../pages/health/components/DoctorProfileDialog.vue"
 
 export default defineComponent({
 

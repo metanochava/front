@@ -32,7 +32,7 @@
 
 <script setup>
 import { tdc } from 'quasar_resaas'
-import MarketplaceLayout from './marketplace/MarketplaceLayout.vue'
+import MarketplaceLayout from '../pharmacy/marketplace/MarketplaceLayout.vue'
 
 defineProps({
   entityType: { type: Object, default: null },

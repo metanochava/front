@@ -89,7 +89,7 @@ route name via `menu.registerRightMenu(routeName, component)`. Real example
 (`front/src/core/rightMenus.js`):
 
 ```js
-import AtestadomedicoRightMenu from './../pages/saude/atestadomedico/RightMenu.vue'
+import AtestadomedicoRightMenu from './../pages/health/atestadomedico/RightMenu.vue'
 
 export function setupRightMenus(menu) {
   menu.registerRightMenu('view_atestadomedico', AtestadomedicoRightMenu)
@@ -103,7 +103,7 @@ component (`<script setup>`), typically combining `s-pdf-render` and a
 `HistoryList` bound to the resource's store:
 
 ```vue
-<!-- pages/saude/atestadomedico/RightMenu.vue -->
+<!-- pages/health/atestadomedico/RightMenu.vue -->
 <template>
   <s-pdf-render v-model="Store.showPdf" :src="Store.pdf" title="Atestado Medico" />
   <HistoryList title="Atestado Medico" :store="Store" :actions="['pdf']" @action="onClick" />

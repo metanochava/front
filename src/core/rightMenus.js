@@ -1,15 +1,15 @@
 // 🔥 aqui você controla TODOS menus do sistema
 
-import ConsultaRightMenu from './../pages/saude/consulta/RightMenu.vue'
-import ReceitamendicaRightMenu from './../pages/saude/receitamedica/RightMenu.vue'
-import PedidoexamemedicoRightMenu from './../pages/saude/pedidoexamemedico/RightMenu.vue'
-import ResultadopedidoexamemedicoRightMenu from './../pages/saude/resultadopedidoexamemedico/RightMenu.vue'
-import AtestadomedicoRightMenu from './../pages/saude/atestadomedico/RightMenu.vue'
-import GuiatransferenciaRightMenu from './../pages/saude/guiatransferencia/RightMenu.vue'
-import RelatoriomedicoRightMenu from './../pages/saude/relatoriomedico/RightMenu.vue'
-import ClinicalsummaryRightMenu from './../pages/saude/clinicalsummary/RightMenu.vue'
+import ConsultaRightMenu from './../pages/health/consulta/RightMenu.vue'
+import ReceitamendicaRightMenu from './../pages/health/receitamedica/RightMenu.vue'
+import PedidoexamemedicoRightMenu from './../pages/health/pedidoexamemedico/RightMenu.vue'
+import ResultadopedidoexamemedicoRightMenu from './../pages/health/resultadopedidoexamemedico/RightMenu.vue'
+import AtestadomedicoRightMenu from './../pages/health/atestadomedico/RightMenu.vue'
+import GuiatransferenciaRightMenu from './../pages/health/guiatransferencia/RightMenu.vue'
+import RelatoriomedicoRightMenu from './../pages/health/relatoriomedico/RightMenu.vue'
+import ClinicalsummaryRightMenu from './../pages/health/clinicalsummary/RightMenu.vue'
 
-// import InternamentoRightMenu from './../pages/saude/internamento/RightMenu.vue'
+// import InternamentoRightMenu from './../pages/health/internamento/RightMenu.vue'
 
 
 
