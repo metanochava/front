@@ -111,4 +111,6 @@ dev-spa:
 	quasar dev
 
 build-pwa:
-	quasar build -m pwa
+	quasar build -m pwa 
+
+	
