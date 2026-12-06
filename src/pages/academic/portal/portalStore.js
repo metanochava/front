@@ -11,7 +11,7 @@ export const usePortalStore = createBaseStore('academicaPortal', { app: 'academi
     async loadEnrolments () {
       this.loading = true
       try {
-        this.enrolments = await get('academica/enrolments/mine/')
+        this.enrolments = await get('academic/enrolments/mine/')
       } finally {
         this.loading = false
       }
@@ -21,9 +21,9 @@ export const usePortalStore = createBaseStore('academicaPortal', { app: 'academi
       this.loading = true
       try {
         const [grades, attendance, tuition] = await Promise.all([
-          get('academica/grades/mine/', { enrolment, ...(period ? { period } : {}) }),
-          get('academica/studentattendances/mine/', { enrolment }),
-          get('academica/tuitioncharges/mine/', { enrolment })
+          get('academic/grades/mine/', { enrolment, ...(period ? { period } : {}) }),
+          get('academic/studentattendances/mine/', { enrolment }),
+          get('academic/tuitioncharges/mine/', { enrolment })
         ])
         Object.assign(this, { grades, attendance, tuition })
       } finally {

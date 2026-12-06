@@ -167,10 +167,10 @@ import { useLabSessionStore } from '../labSessionStore'
 const $q = useQuasar()
 const Lab = useLabSessionStore()
 const sel = (path, params = {}) => url({ type: 'u', url: path, params: { select: 'true', ...params } })
-const roomUrl = sel('laboratorio/rooms')
-const classUrl = sel('academica/classgroups')
-const subjectUrl = sel('academica/subjects')
-const environmentUrl = sel('laboratorio/environments')
+const roomUrl = sel('laboratory/rooms')
+const classUrl = sel('academic/classgroups')
+const subjectUrl = sel('academic/subjects')
+const environmentUrl = sel('laboratory/environments')
 
 const colors = { planned: 'blue-grey', running: 'positive', ended: 'grey-7', cancelled: 'negative' }
 const statusLabel = { planned: 'Planned', running: 'Running', ended: 'Ended', cancelled: 'Cancelled' }
@@ -197,9 +197,9 @@ const when = (iso) => (iso ? new Date(iso).toLocaleString([], { dateStyle: 'shor
 const time = (iso) => (iso ? new Date(iso).toLocaleTimeString([], { timeStyle: 'short' }) : '')
 const status = computed(() => value(current.value?.status))
 const canCreate = computed(() => form.title && form.room && form.class_group && form.subject && form.starts_at && form.ends_at)
-const enrolmentUrl = computed(() => sel('academica/enrolments', { class_group: value(current.value?.class_group), status: 'active' }))
-const workstationUrl = computed(() => sel('laboratorio/workstations', { room: value(current.value?.room), status: 'available' }))
-const assignmentUrl = computed(() => sel('pedagogica/assignments', { class_group: value(current.value?.class_group) }))
+const enrolmentUrl = computed(() => sel('academic/enrolments', { class_group: value(current.value?.class_group), status: 'active' }))
+const workstationUrl = computed(() => sel('laboratory/workstations', { room: value(current.value?.room), status: 'available' }))
+const assignmentUrl = computed(() => sel('pedagogy/assignments', { class_group: value(current.value?.class_group) }))
 
 const fail = (e, target = error) => { target.value = errorMessage(e) || tdc('An error occurred. Please try again.') }
 

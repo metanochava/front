@@ -101,8 +101,8 @@ import WhiteboardCanvas from './WhiteboardCanvas.vue'
 // documents, diagrams, drawings) for a class, subject and date, saves it and
 // publishes it to the class. The history on the left is searchable.
 const Lesson = useLessonStore()
-const classUrl = url({ type: 'u', url: 'academica/classgroups', params: { select: 'true' } })
-const subjectUrl = url({ type: 'u', url: 'academica/subjects', params: { select: 'true' } })
+const classUrl = url({ type: 'u', url: 'academic/classgroups', params: { select: 'true' } })
+const subjectUrl = url({ type: 'u', url: 'academic/subjects', params: { select: 'true' } })
 
 const types = ['text', 'image', 'document', 'diagram', 'drawing']
 const icons = { text: 'notes', image: 'image', document: 'description', diagram: 'account_tree', drawing: 'draw' }

@@ -313,8 +313,8 @@ import { HTTPAuth, url, tdc, displayValue, AlertSuccess, useUserStore } from 'qu
 import { nextField } from './fieldCycle'
 import VitalSignsCharts from './VitalSignsCharts.vue'
 import {
-  TIPOS, CONSCIOUSNESS, SECTIONS, MEASURED, LEVEL_COLORS,
-  num, round, vitalStatus, vitalCalculations, vitalAlerts
+  TIPOS, CONSCIOUSNESS, SECTIONS, MEASURED, LEVEL_COLORS, UNITS,
+  num, round, vitalStatus, vitalCalculations, vitalAlerts, toDisplay, toStored
 } from './vitalSigns'
 
 const props = defineProps({
@@ -392,7 +392,12 @@ async function load() {
 watch(() => [props.modelValue, props.context?.id, props.patientId], ([isOpen]) => { if (isOpen) load() }, { immediate: true })
 
 // ------------------------------------------------------------ helpers
-const limit = (key) => ctx.value?.limits?.[key] || null
+// the backend limits are in the stored unit: the height's are converted to cm
+const limit = (key) => {
+  const range = ctx.value?.limits?.[key] || null
+  if (!range || key !== 'altura') return range
+  return { ...range, min: toDisplay(key, range.min), max: toDisplay(key, range.max), unit: UNITS.altura }
+}
 
 function initials(name) {
   return String(name || '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || '?'
@@ -403,7 +408,7 @@ function dateTimeOf(iso) { return ds(iso) || '-' }
 function previousOf(key) {
   if (editingId.value) return null
   const value = ctx.value?.previous?.[key]
-  return value === null || value === undefined ? null : Number(value)
+  return value === null || value === undefined ? null : toDisplay(key, Number(value))
 }
 function deltaOf(key) {
   const now = num(values[key])
@@ -443,7 +448,8 @@ function statusOf(key) {
   return vitalStatus(key, values)
 }
 
-const calculations = computed(() => vitalCalculations(values))
+// the calculations use the stored unit (the height in metres, values.altura is in cm)
+const calculations = computed(() => vitalCalculations({ ...values, altura: toStored('altura', num(values.altura)) }))
 const alerts = computed(() => vitalAlerts(values, calculations.value, statusOf))
 
 // ------------------------------------------------------------ edit the last record
@@ -457,7 +463,7 @@ function editRecord(previous) {
   blank()
   for (const key of MEASURED) {
     const value = previous[key]
-    values[key] = value === null || value === undefined ? null : Number(value)
+    values[key] = value === null || value === undefined ? null : toDisplay(key, Number(value))
   }
   if (previous.temperatura_local) values.temperatura_local = previous.temperatura_local
   if (previous.glicemia_momento) values.glicemia_momento = previous.glicemia_momento
@@ -486,7 +492,7 @@ function payload() {
     ? { agenda: ctx.value.agenda.id, tipo: tipo.value }
     : { paciente: ctx.value.patient.id, tipo: tipo.value }
   for (const key of MEASURED) {
-    const value = num(values[key])
+    const value = toStored(key, num(values[key]))
     if (value !== null) body[key] = value
   }
   if (body.temperatura !== undefined) body.temperatura_local = values.temperatura_local
@@ -500,7 +506,7 @@ function payload() {
 // the patient or the appointment (the backend refuses moving the record)
 function editPayload() {
   const body = { tipo: tipo.value }
-  for (const key of MEASURED) body[key] = num(values[key])
+  for (const key of MEASURED) body[key] = toStored(key, num(values[key]))
   body.temperatura_local = values.temperatura_local
   body.glicemia_momento = values.glicemia_momento
   body.estado_consciencia = values.estado_consciencia || null

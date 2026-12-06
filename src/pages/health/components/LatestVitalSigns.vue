@@ -125,7 +125,7 @@ import { HTTPAuth, url, tdc, displayValue, rawValue, useUserStore } from 'quasar
 import VitalSignsCharts from './VitalSignsCharts.vue'
 import {
   SECTIONS, UNITS, FIELD_LABELS, LEVEL_COLORS, CONSCIOUSNESS,
-  num, vitalStatus, vitalCalculations, vitalAlerts
+  num, vitalStatus, vitalCalculations, vitalAlerts, toDisplay
 } from './vitalSigns'
 
 const props = defineProps({
@@ -199,7 +199,7 @@ const measurements = computed(() => {
       key,
       label: qualifiedLabel(key),
       icon: ICONS[key] || 'sentiment_dissatisfied',
-      value: values.value[key],
+      value: toDisplay(key, values.value[key]),
       unit: key === 'dor' ? '/10' : (UNITS[key] || ''),
       status: vitalStatus(key, values.value)
     }))

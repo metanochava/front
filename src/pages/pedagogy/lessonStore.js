@@ -30,12 +30,12 @@ export const useLessonStore = createBaseStore('lesson', { app: 'pedagogy', model
       form.append('kind', kind)
       form.append('caption', caption)
       form.append('file', file)
-      const { data } = await HTTPAuth.post(url({ type: 'u', url: 'pedagogica/lessonattachments/' }), form)
+      const { data } = await HTTPAuth.post(url({ type: 'u', url: 'pedagogy/lessonattachments/' }), form)
       return data
     },
 
     async attachments (lessonId) {
-      const { data } = await HTTPAuth.get(url({ type: 'u', url: 'pedagogica/lessonattachments/', params: { lesson: lessonId, page_size: 100 } }))
+      const { data } = await HTTPAuth.get(url({ type: 'u', url: 'pedagogy/lessonattachments/', params: { lesson: lessonId, page_size: 100 } }))
       return data.results ?? data ?? []
     },
 

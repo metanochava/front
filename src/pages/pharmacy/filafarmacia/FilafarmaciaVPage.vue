@@ -275,7 +275,7 @@ async function fetchItensReceita() {
 
 async function fetchDispensas() {
   const { data } = await HTTPAuth.get(
-    url({ type: 'u', url: 'farmacia/dispensas/', params: { fila: route.params.id, page_size: 200, ordering: '-data' } })
+    url({ type: 'u', url: 'pharmacy/dispensas/', params: { fila: route.params.id, page_size: 200, ordering: '-data' } })
   )
   dispensas.value = data.results || data
 }

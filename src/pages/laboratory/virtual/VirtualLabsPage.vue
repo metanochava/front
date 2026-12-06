@@ -138,9 +138,9 @@ import PasswordOnceDialog from './PasswordOnceDialog.vue'
 const $q = useQuasar()
 const Lab = useVirtualLabStore()
 const sel = (path, params = {}) => url({ type: 'u', url: path, params: { select: 'true', ...params } })
-const classUrl = sel('academica/classgroups')
-const subjectUrl = sel('academica/subjects')
-const environmentUrl = sel('laboratorio/environments')
+const classUrl = sel('academic/classgroups')
+const subjectUrl = sel('academic/subjects')
+const environmentUrl = sel('laboratory/environments')
 
 const colors = { running: 'positive', stopped: 'grey-7', missing: 'negative', deleted: 'grey-5' }
 const statusLabel = { running: 'Running', stopped: 'Stopped', missing: 'Missing', deleted: 'Deleted' }
@@ -162,7 +162,7 @@ const add = reactive({ enrolment: null, username: '', ram: '', cpus: '' })
 
 const value = (field) => (field && typeof field === 'object' ? field.value ?? field.id : field)
 const label = (field) => (field && typeof field === 'object' ? field.label : field) || ''
-const enrolmentUrl = computed(() => sel('academica/enrolments', { class_group: value(current.value?.class_group) || undefined, status: 'active' }))
+const enrolmentUrl = computed(() => sel('academic/enrolments', { class_group: value(current.value?.class_group) || undefined, status: 'active' }))
 const fail = (e, target = error) => { target.value = errorMessage(e) || tdc('An error occurred. Please try again.') }
 
 async function load () {

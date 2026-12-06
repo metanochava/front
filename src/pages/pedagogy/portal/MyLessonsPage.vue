@@ -95,7 +95,7 @@ async function load () {
 watch([enrolment, subject, q], load)
 
 onMounted(async () => {
-  const { data } = await HTTPAuth.get(url({ type: 'u', url: 'academica/enrolments/mine/' }))
+  const { data } = await HTTPAuth.get(url({ type: 'u', url: 'academic/enrolments/mine/' }))
   enrolments.value = data || []
   enrolment.value = enrolments.value[0]?.id || null
 })

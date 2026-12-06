@@ -54,7 +54,7 @@
           <s-select
             v-model="item.medicamento"
             :label="tdc('Medication')"
-            relation="saude.Medicamento"
+            relation="health.Medicamento"
             use-input
             emit-value
             map-options
@@ -360,7 +360,7 @@ async function loadMedicamentos(search = '') {
       type: 'u',
       url: 'django_resaas/relations/',
       params: {
-        model: 'saude.Medicamento',
+        model: 'health.Medicamento',
         search
       }
     })

@@ -11,6 +11,6 @@ export const useMedicineCatalogItemStore = createBaseStore(
 export const useMedicineCatalogMediaStore = createBaseStore(
   'medicinecatalogmedia',
   // registered as "medicinecatalogmedia" (not the "{model}s" convention)
-  { app: 'pharmacy', model: 'MedicineCatalogMedia', url: 'farmacia/medicinecatalogmedia' },
+  { app: 'pharmacy', model: 'MedicineCatalogMedia', url: 'pharmacy/medicinecatalogmedia' },
   { state: () => ({}), getters: { actual: (state) => state.row }, actions: {} },
 )

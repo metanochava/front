@@ -49,7 +49,7 @@ import { tdc, url, HTTPAuth } from 'quasar_resaas'
 
 // A class's weekly timetable (academica timetableslots/week/) above the
 // schema-driven list of its slots. Overlaps are refused by the backend.
-const classUrl = url({ type: 'u', url: 'academica/classgroups', params: { select: 'true' } })
+const classUrl = url({ type: 'u', url: 'academic/classgroups', params: { select: 'true' } })
 const classGroup = ref(null)
 const slots = ref([])
 const loading = ref(false)
@@ -67,7 +67,7 @@ async function load () {
   if (!classGroup.value) { slots.value = []; return }
   loading.value = true
   try {
-    const { data } = await HTTPAuth.get(url({ type: 'u', url: 'academica/timetableslots/week/', params: { class_group: classGroup.value } }))
+    const { data } = await HTTPAuth.get(url({ type: 'u', url: 'academic/timetableslots/week/', params: { class_group: classGroup.value } }))
     slots.value = data || []
   } finally {
     loading.value = false

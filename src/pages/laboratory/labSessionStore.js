@@ -22,15 +22,15 @@ export const useLabSessionStore = createBaseStore('labsession', { app: 'laborato
       return data || []
     },
     async seat (session, enrolment, workstation) {
-      const { data } = await HTTPAuth.post(url({ type: 'u', url: 'laboratorio/seatassignments/' }), { session, enrolment, workstation })
+      const { data } = await HTTPAuth.post(url({ type: 'u', url: 'laboratory/seatassignments/' }), { session, enrolment, workstation })
       return data
     },
     async exercises (session) {
-      const { data } = await HTTPAuth.get(url({ type: 'u', url: 'laboratorio/sessionexercises/', params: { session, page_size: 100 } }))
+      const { data } = await HTTPAuth.get(url({ type: 'u', url: 'laboratory/sessionexercises/', params: { session, page_size: 100 } }))
       return data.results ?? data ?? []
     },
     async addExercise (session, assignment) {
-      const { data } = await HTTPAuth.post(url({ type: 'u', url: 'laboratorio/sessionexercises/' }), { session, assignment })
+      const { data } = await HTTPAuth.post(url({ type: 'u', url: 'laboratory/sessionexercises/' }), { session, assignment })
       return data
     },
     // {seat, reason, minutes}: the session's teacher, while it runs
@@ -39,7 +39,7 @@ export const useLabSessionStore = createBaseStore('labsession', { app: 'laborato
       return data
     },
     async endRemote (accessId) {
-      const { data } = await HTTPAuth.post(url({ type: 'u', url: `laboratorio/remoteaccesses/${accessId}/end/` }), {})
+      const { data } = await HTTPAuth.post(url({ type: 'u', url: `laboratory/remoteaccesses/${accessId}/end/` }), {})
       return data
     },
     async mine (enrolment) {

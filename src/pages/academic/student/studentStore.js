@@ -23,7 +23,7 @@ export const useStudentStore = createBaseStore(
             guardians: guardians || []
           }))
           if (!personId && photo instanceof File) fd.append('person_photo', photo)
-          const { data } = await HTTPAuth.post(url({ type: 'u', url: 'academica/students/register/' }), fd,
+          const { data } = await HTTPAuth.post(url({ type: 'u', url: 'academic/students/register/' }), fd,
             { headers: { 'Content-Type': 'multipart/form-data' } })
           return data
         } finally {

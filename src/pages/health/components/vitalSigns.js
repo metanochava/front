@@ -67,7 +67,7 @@ export const SECTIONS = [
     icon: 'straighten',
     fields: [
       { key: 'peso', label: 'Weight', icon: 'monitor_weight', step: 0.1 },
-      { key: 'altura', label: 'Height', icon: 'height', step: 0.01 },
+      { key: 'altura', label: 'Height', icon: 'height', step: 1 },
       { key: 'circunferencia_abdominal', label: 'Waist circumference', icon: 'straighten', step: 0.1 }
     ]
   }
@@ -75,10 +75,15 @@ export const SECTIONS = [
 
 // display units (the same as the backend limits, vital_signs_service.LIMITS)
 export const UNITS = {
-  peso: 'kg', altura: 'm', circunferencia_abdominal: 'cm', temperatura: '°C',
+  peso: 'kg', altura: 'cm', circunferencia_abdominal: 'cm', temperatura: '°C',
   frequencia_cardiaca: 'bpm', frequencia_respiratoria: 'rpm', pulso: 'bpm',
   saturacao_oxigenio: '%', ta_sistolica: 'mmHg', ta_diastolica: 'mmHg', glicemia: 'mmol/L'
 }
+
+// the height is stored in metres (dadovital.altura, the backend formulas) and
+// shown / typed in centimetres: these convert at the edge, nowhere else
+export const toDisplay = (key, value) => (key === 'altura' && value !== null && value !== undefined ? round(Number(value) * 100, 1) : value)
+export const toStored = (key, value) => (key === 'altura' && value !== null && value !== undefined ? round(Number(value) / 100, 2) : value)
 
 export const MEASURED = [...SECTIONS.flatMap(s => s.fields.map(f => f.key)), 'dor']
 export const LEVEL_COLORS = { normal: 'positive', attention: 'amber-8', warning: 'orange-9', critical: 'negative' }

@@ -67,7 +67,7 @@ async function loadCounts() {
   try {
     await Promise.all(cards.map(async (c) => {
       const { data } = await HTTPAuth.get(
-        url({ type: 'u', url: 'farmacia/filafarmacias/', params: { estado: c.estado, page_size: 1 } })
+        url({ type: 'u', url: 'pharmacy/filafarmacias/', params: { estado: c.estado, page_size: 1 } })
       )
       counts[c.estado] = data.count ?? 0
     }))

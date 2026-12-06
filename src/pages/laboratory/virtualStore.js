@@ -19,27 +19,27 @@ export const useVirtualLabStore = createBaseStore('virtuallab', { app: 'laborato
       return data
     },
     async machines (lab) {
-      const { data } = await HTTPAuth.get(url({ type: 'u', url: 'laboratorio/virtualmachines/', params: { lab, page_size: 200 } }))
+      const { data } = await HTTPAuth.get(url({ type: 'u', url: 'laboratory/virtualmachines/', params: { lab, page_size: 200 } }))
       return data.results ?? data ?? []
     },
     async createMachine (body) {
-      const { data } = await HTTPAuth.post(url({ type: 'u', url: 'laboratorio/virtualmachines/' }), body)
+      const { data } = await HTTPAuth.post(url({ type: 'u', url: 'laboratory/virtualmachines/' }), body)
       return data
     },
     // start / stop / restart / renew_password / backup
     async machineAction (id, action, body = {}) {
-      const { data } = await HTTPAuth.post(url({ type: 'u', url: `laboratorio/virtualmachines/${id}/${action}/` }), body)
+      const { data } = await HTTPAuth.post(url({ type: 'u', url: `laboratory/virtualmachines/${id}/${action}/` }), body)
       return data
     },
     async deleteMachine (id) {
-      await HTTPAuth.delete(url({ type: 'u', url: `laboratorio/virtualmachines/${id}/` }))
+      await HTTPAuth.delete(url({ type: 'u', url: `laboratory/virtualmachines/${id}/` }))
     },
     async mine (enrolment) {
-      const { data } = await HTTPAuth.get(url({ type: 'u', url: 'laboratorio/virtualmachines/mine/', params: { enrolment } }))
+      const { data } = await HTTPAuth.get(url({ type: 'u', url: 'laboratory/virtualmachines/mine/', params: { enrolment } }))
       return data || []
     },
     async renewOwn (id, enrolment) {
-      const { data } = await HTTPAuth.post(url({ type: 'u', url: `laboratorio/virtualmachines/${id}/renew_own_password/` }), { enrolment })
+      const { data } = await HTTPAuth.post(url({ type: 'u', url: `laboratory/virtualmachines/${id}/renew_own_password/` }), { enrolment })
       return data
     },
   },

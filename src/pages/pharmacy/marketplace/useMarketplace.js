@@ -42,11 +42,11 @@ function paginated (client, path) {
 }
 
 export function usePharmacies () {
-  return paginated(HTTPClient, 'farmacia/marketplace/pharmacies/')
+  return paginated(HTTPClient, 'pharmacy/marketplace/pharmacies/')
 }
 
 export function useMedicineSearch () {
-  return paginated(HTTPAuth, 'farmacia/marketplace/medicines/')
+  return paginated(HTTPAuth, 'pharmacy/marketplace/medicines/')
 }
 
 // {lat, lng} of the device, or an error code: 'unsupported' | 'denied' | 'unavailable'
@@ -101,17 +101,17 @@ export function requestKey () {
 
 export async function placeOrders ({ contact_name, contact_phone, idempotency_key }) {
   const lines = useMarketplaceCartStore().lines.map((item) => ({ offer_id: item.row.offer_id, quantity: item.quantity }))
-  const response = await HTTPAuth.post(url({ type: 'u', url: 'farmacia/marketplace/orders/' }),
+  const response = await HTTPAuth.post(url({ type: 'u', url: 'pharmacy/marketplace/orders/' }),
     { lines, contact_name, contact_phone, idempotency_key })
   return response.data.results || []
 }
 
 export function useMyOrders () {
-  return paginated(HTTPAuth, 'farmacia/marketplace/orders/')
+  return paginated(HTTPAuth, 'pharmacy/marketplace/orders/')
 }
 
 export async function cancelMyOrder (id) {
-  const response = await HTTPAuth.post(url({ type: 'u', url: `farmacia/marketplace/orders/${id}/cancel/` }), {})
+  const response = await HTTPAuth.post(url({ type: 'u', url: `pharmacy/marketplace/orders/${id}/cancel/` }), {})
   return response.data
 }
 

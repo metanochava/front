@@ -11,7 +11,7 @@ import { HTTPAuth, url } from 'quasar_resaas'
 // Prices, stock and the prescription rule are decided by the backend; errors
 // reach the user through the API client's alert funnel.
 
-const api = (path) => url({ type: 'u', url: `farmacia/${path}` })
+const api = (path) => url({ type: 'u', url: `pharmacy/${path}` })
 
 // labels are sales' Payment choices (canonical English, translated by tdc)
 export const PAYMENT_METHODS = [
@@ -26,7 +26,7 @@ export const PAYMENT_METHODS = [
 ]
 
 export async function counterOffers (q) {
-  const response = await HTTPAuth.get(url({ type: 'u', url: 'farmacia/countersales/offers/', params: { q } }))
+  const response = await HTTPAuth.get(url({ type: 'u', url: 'pharmacy/countersales/offers/', params: { q } }))
   return response.data.results || []
 }
 
@@ -35,7 +35,7 @@ export async function sellAtCounter (payload) {
 }
 
 export async function onlineOrders (params = {}) {
-  const response = await HTTPAuth.get(url({ type: 'u', url: 'farmacia/onlineorders/', params }))
+  const response = await HTTPAuth.get(url({ type: 'u', url: 'pharmacy/onlineorders/', params }))
   return response.data
 }
 
