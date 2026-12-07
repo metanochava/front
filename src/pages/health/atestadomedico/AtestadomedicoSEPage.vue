@@ -174,8 +174,8 @@
 
         <s-btn
             color="primary"
-            icon="save"
-            :label="tdc('Issue certificate')"
+            :icon="route.params.id ? 'edit' : 'save'"
+            :label="route.params.id ? tdc('Edit certificate') : tdc('Issue certificate')"
             :loading="Atestadomedico.saving"
             @click="save"
         />

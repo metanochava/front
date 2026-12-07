@@ -73,8 +73,8 @@
         </s-btn>
         <s-btn
           color="primary"
-          icon="save"
-          :label="tdc('Issue summary')"
+          :icon="route.params.id ? 'edit' : 'save'"
+          :label="route.params.id ? tdc('Edit summary') : tdc('Issue summary')"
           :loading="Clinicalsummary.saving"
           data-test="clinical-summary-save"
           @click="save"

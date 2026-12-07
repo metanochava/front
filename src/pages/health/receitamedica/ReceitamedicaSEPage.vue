@@ -6,7 +6,14 @@
       :src="ReceitamedicaStore.pdf"
       :title="tdc('Medical prescription')"
     />
-    <PacienteHeader />
+    <!-- in edit the route id is the prescription, not the patient: the header gets the patient passed in -->
+    <PacienteHeader v-if="!isEdit || editPatientId" :patient-id="isEdit ? editPatientId : null" />
+
+    <q-banner v-if="isEdit && ReceitamedicaStore.row && !editable" dense class="bg-grey-3 text-dark q-mb-md" data-test="prescription-read-only">
+      <q-icon name="lock" size="16px" />
+      {{ tdc('Only the person who created this prescription can edit it, within 24 hours of its creation.') }}
+    </q-banner>
+
     <div class="prescription-banner">
         <table width="100%">
           <tr>
@@ -29,6 +36,8 @@
         </table>
       </div>
 
+    <!-- read-only when editing a prescription that is not editable: every control inside is disabled -->
+    <fieldset :disabled="isEdit && !editable" class="rx-fieldset" style="border: 0; padding: 0; margin: 0; min-width: 0">
     <div class="row q-col-gutter-md">
 
       <!-- ESQUERDA -->
@@ -174,8 +183,8 @@
 
             <s-btn
               color="primary"
-              icon="save"
-              :label="tdc('Save prescription')"
+              :icon="isEdit ? 'edit' : 'save'"
+              :label="isEdit ? tdc('Edit prescription') : tdc('Save prescription')"
               :loading="saving"
               :disable="!items.length"
               @click="saveReceita"
@@ -254,6 +263,7 @@
       </s-modal-card>
     </q-dialog>
 
+    </fieldset>
   </q-page>
 </template>
 
@@ -307,10 +317,10 @@ function afterSave(item) {
   ReceitamedicaStore.showPdf = true
   ReceitamedicaStore.loadData()
 }
-import { ref, onMounted, watch } from 'vue'
-// import { useRoute, useRouter } from 'vue-router'
-import { useRouter } from 'vue-router'
-import { HTTPAuth, url, tdc } from 'quasar_resaas'
+import { ref, computed, onMounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+import { HTTPAuth, url, tdc, rawValue, useUserStore } from 'quasar_resaas'
+import { canEditDocument } from '../components/documentEditPolicy'
 import PacienteHeader from './../paciente/PacienteHeaderPage.vue'
 import { usePacienteStore } from './../paciente/pacienteStore'
 import { sanitizeClinicalHtml } from '../components/clinicalHtml'
@@ -318,8 +328,20 @@ import { sanitizeClinicalHtml } from '../components/clinicalHtml'
 
 const Paciente = usePacienteStore()
 
-// const route = useRoute()
+const route = useRoute()
 const router = useRouter()
+
+// /change_receitamedica/:id edits an existing prescription: author only, within 24 h
+// (UX; the backend answers 403 / 409 otherwise)
+const isEdit = computed(() => !!route.params.id)
+const User = useUserStore()
+const editable = computed(() => !isEdit.value || canEditDocument(ReceitamedicaStore.row, User.data?.id))
+
+// ids of the items the prescription had when it was loaded (to delete the removed ones on save)
+let originalIds = []
+
+// the patient of the prescription being edited (its consultation's patient), for the header
+const editPatientId = ref(null)
 
 const saving = ref(false)
 const savingMedicamento = ref(false)
@@ -350,9 +372,34 @@ const medicamento = ref({
   observacao: ''
 })
 
-onMounted(() => {
-  loadMedicamentos()
+onMounted(async () => {
+  await loadMedicamentos()
+  if (isEdit.value) await loadExisting()
 })
+
+// the prescription and its items, for editing (the medication labels come from the options above)
+async function loadExisting() {
+  const id = route.params.id
+  await ReceitamedicaStore.getById(id, { force: true })
+
+  // the prescription's patient comes with it (its consultation's patient, read only in the serializer)
+  editPatientId.value = rawValue(ReceitamedicaStore.row?.paciente) || null
+
+  const { data } = await HTTPAuth.get(
+    url({ type: 'u', url: 'health/itemreceitas/', params: { receita: id, page_size: 200 } })
+  )
+  const list = data.results || data
+  originalIds = list.map(row => row.id)
+  items.value = list.map(row => ({
+    id: row.id,
+    // READ shape {id, value, label}: the medication's name comes with the item
+    medicamento: rawValue(row.medicamento),
+    medicamento_label: row.medicamento?.label || '',
+    quantidade: row.quantidade,
+    dosagem: row.dosagem,
+    observacao: row.observacao
+  }))
+}
 
 async function loadMedicamentos(search = '') {
   const { data } = await HTTPAuth.get(
@@ -472,8 +519,46 @@ async function saveMedicamento() {
   }
 }
 
-async function saveReceita() {
+// edit: the prescription header has no field to change, so saving applies the items:
+// the removed ones are deleted, the new ones are added
+async function updateReceita() {
+  saving.value = true
 
+  try {
+    const id = route.params.id
+    const kept = items.value.filter(row => row.id).map(row => row.id)
+
+    for (const itemId of originalIds) {
+      if (!kept.includes(itemId)) {
+        await HTTPAuth.delete(url({ type: 'u', url: `health/itemreceitas/${itemId}/` }))
+      }
+    }
+
+    for (const row of items.value.filter(row => !row.id)) {
+      await HTTPAuth.post(
+        url({ type: 'u', url: 'health/itemreceitas/' }),
+        {
+          receita: id,
+          medicamento: row.medicamento,
+          quantidade: row.quantidade,
+          dosagem: row.dosagem,
+          observacao: row.observacao
+        }
+      )
+    }
+
+    originalIds = kept
+    afterSave(ReceitamedicaStore.row)
+
+  } catch {
+    // the alert funnel (HTTPAuth interceptor) shows the refusal
+  } finally {
+    saving.value = false
+  }
+}
+
+async function saveReceita() {
+  if (isEdit.value) return updateReceita()
 
   saving.value = true
 

@@ -5,7 +5,14 @@
       :src="Pedidoexamemedico.pdf"
       :title="tdc('Medical exam request')"
     />
-    <PacienteHeader />
+    <!-- in edit the route id is the request, not the patient: the header gets the patient passed in -->
+    <PacienteHeader v-if="!isEdit || editPatientId" :patient-id="isEdit ? editPatientId : null" />
+
+    <q-banner v-if="isEdit && Pedidoexamemedico.row && !editable" dense class="bg-grey-3 text-dark q-mb-md" data-test="exam-request-read-only">
+      <q-icon name="lock" size="16px" />
+      {{ tdc('Only the person who created this request can edit it, within 24 hours of its creation.') }}
+    </q-banner>
+
     <div class="prescription-banner">
         <table width="100%">
           <tr>
@@ -28,6 +35,8 @@
         </table>
       </div>
 
+    <!-- read-only when editing a request that is not editable: every control inside is disabled -->
+    <fieldset :disabled="isEdit && !editable" class="rx-fieldset" style="border: 0; padding: 0; margin: 0; min-width: 0">
     <div class="row q-col-gutter-md">
       <!-- ESQUERDA -->
       <div class="col-md-8 col-sm-12 col-xs-12">
@@ -359,8 +368,8 @@
 
             <s-btn
               color="primary"
-              icon="save"
-              :label="tdc('Save request')"
+              :icon="isEdit ? 'edit' : 'save'"
+              :label="isEdit ? tdc('Edit exam request') : tdc('Save request')"
               :loading="saving"
               :disable="!items.length || !can.saveRequest"
               @click="savePedido"
@@ -391,6 +400,7 @@
         @cancel="dialogs.exame=false"
       />
     </q-dialog>
+    </fieldset>
   </q-page>
 </template>
 
@@ -431,7 +441,9 @@
 <script setup>
 
 import { ref, computed, onMounted, watch } from 'vue'
-import { HTTPAuth, url, tdc, useUserStore } from 'quasar_resaas'
+import { useRoute, useRouter } from 'vue-router'
+import { HTTPAuth, url, tdc, rawValue, useUserStore } from 'quasar_resaas'
+import { canEditDocument } from '../components/documentEditPolicy'
 import PacienteHeader from './../paciente/PacienteHeaderPage.vue'
 import TipoExameModal from './TipoExameModal.vue'
 import ExameModal from './ExameModal.vue'
@@ -478,6 +490,19 @@ function applySet(entries) {
 }
 
 const Pedidoexamemedico = usePedidoexamemedicoStore()
+
+// /change_pedidoexamemedico/:id edits an existing request: author only, within 24 h
+// (UX; the backend answers 403 / 409 otherwise)
+const route = useRoute()
+const router = useRouter()
+const isEdit = computed(() => !!route.params.id)
+const editable = computed(() => !isEdit.value || canEditDocument(Pedidoexamemedico.row, User.data?.id))
+
+// ids of the request's exams when it was loaded (to delete the removed ones on save)
+let originalIds = []
+
+// the patient of the request being edited, for the header
+const editPatientId = ref(null)
 
 const items = ref([])
 const catalogo = ref([])
@@ -594,7 +619,51 @@ const filteredCatalogo = computed(() => {
 
 onMounted(async () => {
   await Promise.all([loadCatalogo(), loadFavourites()])
+  if (isEdit.value) await loadExisting()
 })
+
+// the request and its exams, for editing (the labels come from the catalogue loaded above)
+async function loadExisting() {
+  const id = route.params.id
+  await Pedidoexamemedico.getById(id, { force: true })
+
+  // the request's own patient
+  editPatientId.value = rawValue(Pedidoexamemedico.row?.paciente) || null
+
+  const { data } = await HTTPAuth.get(
+    url({ type: 'u', url: 'health/itempedidoexamemedicos/', params: { pedido: id, page_size: 200 } })
+  )
+  const list = data.results || data
+  originalIds = list.map(row => row.id)
+  items.value = list.map(row => {
+    // READ shapes {id, value, label}: the exam's name and the priority come with the item
+    const exameId = rawValue(row.exame)
+    const found = findExame(exameId)
+    return {
+      id: row.id,
+      tipo_exame_medico: found?.tipo.id,
+      tipo_label: found?.tipo.nome || '',
+      classe_exame_medico: found?.classe.id,
+      classe_label: found?.classe.nome || '',
+      exame: exameId,
+      exame_label: row.exame?.label || '',
+      prioridade: rawValue(row.prioridade),
+      instrucoes: row.instrucoes,
+      observacao: row.observacao
+    }
+  })
+}
+
+function findExame(exameId) {
+  for (const tipo of catalogo.value) {
+    for (const classe of tipo.classes || []) {
+      for (const exame of classe.exames || []) {
+        if (String(exame.id) === String(exameId)) return { tipo, classe, exame }
+      }
+    }
+  }
+  return null
+}
 
 // exam id -> its favourite row id (the row is what DELETE takes)
 const favourites = ref({})
@@ -652,7 +721,47 @@ async function toggleFavourite(exame) {
   }
 }
 
+// edit: the header (clinical information, other exams) is saved as the request's update;
+// the exams are synced: the removed ones are deleted, the new ones are added
+async function updatePedido () {
+  Pedidoexamemedico.saving = true
+
+  try {
+    const id = route.params.id
+    await Pedidoexamemedico.save()
+
+    const kept = items.value.filter(row => row.id).map(row => row.id)
+
+    for (const itemId of originalIds) {
+      if (!kept.includes(itemId)) {
+        await HTTPAuth.delete(url({ type: 'u', url: `health/itempedidoexamemedicos/${itemId}/` }))
+      }
+    }
+
+    for (const row of items.value.filter(row => !row.id)) {
+      await HTTPAuth.post(
+        url({ type: 'u', url: 'health/itempedidoexamemedicos/' }),
+        {
+          pedido: id,
+          exame: row.exame,
+          prioridade: row.prioridade,
+          instrucoes: row.instrucoes,
+          observacao: row.observacao
+        }
+      )
+    }
+
+    originalIds = kept
+    afterSave(Pedidoexamemedico.row)
+  } catch {
+    // the alert funnel (HTTPAuth interceptor) shows the refusal
+  } finally {
+    Pedidoexamemedico.saving = false
+  }
+}
+
 async function savePedido () {
+  if (isEdit.value) return updatePedido()
   if (!Paciente.row?.id) return
   if (!items.value.length) return
 

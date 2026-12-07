@@ -212,6 +212,19 @@ export function vitalCalculations(values) {
   ]
 }
 
+// the clinical sigla shown on each card (the same as the printed documents, health/documents.py)
+export const SIGLAS = {
+  temperatura: 'T', saturacao_oxigenio: 'SpO2', frequencia_cardiaca: 'FC',
+  ta_sistolica: 'PA', frequencia_respiratoria: 'FR', pulso: 'P',
+  glicemia: 'GLIC', glasgow: 'GCS', peso: 'Peso', altura: 'Alt',
+  circunferencia_abdominal: 'CA', dor: 'Dor',
+}
+
+// the sigla of each calculated parameter (vitalCalculations keys), as in the printed documents
+export const CALC_SIGLAS = {
+  bmi: 'IMC', map: 'PAM', pulse_pressure: 'PP', shock_index: 'IC', waist_height: 'RCA',
+}
+
 export const FIELD_LABELS = Object.fromEntries([
   ...SECTIONS.flatMap(s => s.fields.map(f => [f.key, f.label])),
   ['dor', 'Pain (0-10)']

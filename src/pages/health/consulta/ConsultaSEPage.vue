@@ -69,8 +69,8 @@
           <div class="row justify-end q-gutter-sm">
             <s-btn flat size="md" :label="tdc('Cancel')" @click="router.back()" />
             <s-btn
-              color="primary" unelevated size="md" icon="save" type="submit"
-              :label="tdc('Save consultation')"
+              color="primary" unelevated size="md" :icon="isEdit ? 'edit' : 'save'" type="submit"
+              :label="isEdit ? tdc('Edit consultation') : tdc('Save consultation')"
               :loading="Consulta.loading || Consulta.saving"
               :disable="!!intakeError || (isEdit && !editable)"
               data-test="consultation-save"

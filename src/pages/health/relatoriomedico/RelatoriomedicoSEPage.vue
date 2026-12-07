@@ -151,8 +151,8 @@
 
         <s-btn
           color="primary"
-          icon="save"
-          :label="tdc('Issue report')"
+          :icon="route.params.id ? 'edit' : 'save'"
+          :label="route.params.id ? tdc('Edit report') : tdc('Issue report')"
           :loading="Relatoriomedico.saving"
           @click="save"
         />

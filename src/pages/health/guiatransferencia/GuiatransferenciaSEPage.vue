@@ -175,8 +175,8 @@
 
         <s-btn
           color="primary"
-          icon="save"
-          :label="tdc('Issue transfer form')"
+          :icon="route.params.id ? 'edit' : 'save'"
+          :label="route.params.id ? tdc('Edit transfer form') : tdc('Issue transfer form')"
           :loading="Guiatransferencia.saving"
           @click="save"
         />

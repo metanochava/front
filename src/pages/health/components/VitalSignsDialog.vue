@@ -197,9 +197,6 @@
                   />
                 </div>
               </div>
-              <div class="col-12">
-                <s-input v-model="values.observacao" type="textarea" autogrow label="Notes" data-test="vital-observacao" />
-              </div>
               <!-- earlier records of this patient: the author may correct one within the edit window -->
               <div v-if="(ctx?.history || []).length" class="col-12" data-test="vital-signs-history">
                 <div class="text-subtitle2 q-mb-xs">{{ tdc('Earlier records') }}</div>
@@ -366,7 +363,6 @@ function blank() {
   values.glicemia_momento = 'aleatoria'
   values.dor = null
   values.estado_consciencia = null
-  values.observacao = ''
 }
 
 async function load() {
@@ -468,7 +464,6 @@ function editRecord(previous) {
   if (previous.temperatura_local) values.temperatura_local = previous.temperatura_local
   if (previous.glicemia_momento) values.glicemia_momento = previous.glicemia_momento
   values.estado_consciencia = previous.estado_consciencia || null
-  values.observacao = previous.observacao || ''
   if (previous.tipo) tipo.value = previous.tipo
   for (const key of MEASURED) checkField(key)
   editingId.value = previous.id
@@ -498,7 +493,6 @@ function payload() {
   if (body.temperatura !== undefined) body.temperatura_local = values.temperatura_local
   if (body.glicemia !== undefined) body.glicemia_momento = values.glicemia_momento
   if (values.estado_consciencia) body.estado_consciencia = values.estado_consciencia
-  if (values.observacao?.trim()) body.observacao = values.observacao.trim()
   return body
 }
 
@@ -510,7 +504,6 @@ function editPayload() {
   body.temperatura_local = values.temperatura_local
   body.glicemia_momento = values.glicemia_momento
   body.estado_consciencia = values.estado_consciencia || null
-  body.observacao = values.observacao?.trim() || ''
   return body
 }
 

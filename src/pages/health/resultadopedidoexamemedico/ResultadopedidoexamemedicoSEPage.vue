@@ -206,8 +206,8 @@
 
         <s-btn
           color="primary"
-          icon="save"
-          :label="tdc('Issue result')"
+          :icon="route.params.id ? 'edit' : 'save'"
+          :label="route.params.id ? tdc('Edit result') : tdc('Issue result')"
           :loading="Resultadoexamemedico.saving"
           @click="save"
         />
