@@ -540,7 +540,11 @@ const estadoOf = (a) => a.estado?.value || a.estado
 const isToday = (a) => a.data === new Date().toLocaleDateString('en-CA')
 
 const canCheckIn = (a) => User.can('check_in_agenda') && isToday(a) && ['marcada', 'confirmada'].includes(estadoOf(a))
-const canCheckOut = (a) => User.can('check_out_agenda') && ['em_espera', 'em_atendimento', 'concluida'].includes(estadoOf(a))
+// a saved consultation (concluida) waits for the reception's check-out; once checked out
+// (checked_out_at) the appointment leaves the queue: no check-out button
+const canCheckOut = (a) => User.can('check_out_agenda') && (
+  ['em_espera', 'em_atendimento'].includes(estadoOf(a)) || (estadoOf(a) === 'concluida' && !a.checked_out_at)
+)
 const isCompleted = (a) => estadoOf(a) === 'concluida'
 
 const flowRouter = useRouter()
@@ -584,6 +588,7 @@ function openBillingStatus(a) {
   })
 }
 
+// true when the step was done (the server accepted it)
 async function runFlow(a, action, message) {
   flowBusy.value = a.id
   try {
@@ -591,8 +596,10 @@ async function runFlow(a, action, message) {
     AlertSuccess(tdc(message))
     announceCharge(data?.charge)
     await fetchAgendas()
+    return true
   } catch {
-    // the reason (409 wrong state / not today, 403) goes through the alert funnel
+    // the reason (409 wrong state / not today / already checked out, 403) goes through the alert funnel
+    return false
   } finally {
     flowBusy.value = null
   }
@@ -602,14 +609,30 @@ function checkIn(a) {
   runFlow(a, 'check_in', 'Patient checked in.')
 }
 
+// the confirmation: check out only (stays in the queue list, now without the button),
+// or check out and open the patient's page, where the operations after a consultation are
 function checkOut(a) {
   sDialog({
     title: tdc('Check out (patient leaves)'),
     message: tdc('Check out this patient? The appointment will be marked as completed.'),
     cancel: { flat: true, label: tdc('No') },
     ok: { color: 'primary', label: tdc('Check out') },
-    persistent: true
-  }).onOk(() => runFlow(a, 'check_out', 'Patient checked out.'))
+    persistent: true,
+    options: {
+      type: 'radio',
+      model: 'stay',
+      items: [
+        { label: tdc('Check out only'), value: 'stay' },
+        { label: tdc('Check out and open the patient'), value: 'open' },
+      ],
+    },
+  }).onOk(async (choice) => {
+    const done = await runFlow(a, 'check_out', 'Patient checked out.')
+    const patientId = a.paciente?.id ?? a.paciente
+    if (done && choice === 'open' && patientId) {
+      flowRouter.push({ name: 'view_paciente', params: { id: patientId } })
+    }
+  })
 }
 
 function estadoAgendaColor(estado) {

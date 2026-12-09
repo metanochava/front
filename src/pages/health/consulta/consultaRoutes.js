@@ -45,6 +45,18 @@ export let consultaRoutes = [
       icon: 'visibility',
       requiredRole: 'view_consulta',
     },
+  },
+  {
+    // reception: the documents of a completed consultation (queue row action)
+    path: '/reception/consulta/:id/documents',
+    name: 'reception_consulta_documents',
+    component: () => import('./ReceptionConsultaDocumentsPage.vue'),
+    meta: {
+      title: tdc('Consultation documents'),
+      requiresAuth: true,
+      icon: 'folder_open',
+      requiredRole: 'view_agenda',
+    },
   }
 ]
 

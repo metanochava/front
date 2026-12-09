@@ -179,6 +179,11 @@ async function loadIntake() {
   if (isEdit.value || !patientId.value) return
   try {
     const { data } = await HTTPAuth.get(url({ type: 'u', url: 'health/consultas/intake/', params: { paciente: patientId.value } }))
+    // today's appointment already has its consultation: open that one, never a second
+    if (data.appointment?.consulta) {
+      router.replace({ name: 'change_consulta', params: { id: data.appointment.consulta } })
+      return
+    }
     intake.value = data
   } catch (error) {
     // e.g. professional_required: this user has no employee record here

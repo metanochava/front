@@ -49,8 +49,9 @@
           flat round dense
           :icon="action.icon"
           :color="action.color"
-          :to="action.to"
+          :to="action.startService ? undefined : action.to"
           :disable="!pacienteId"
+          @click="action.startService && startAttendance()"
         >
           <s-tooltip>{{ action.label }}</s-tooltip>
         </s-btn>
@@ -108,7 +109,8 @@
               :key="action.icon"
               clickable
               class="lt-md"
-              :to="action.to"
+              :to="action.startService ? undefined : action.to"
+              @click="action.startService && startAttendance()"
             >
               <q-item-section avatar><q-icon :name="action.icon" :color="action.color" /></q-item-section>
               <q-item-section>{{ action.label }}</q-item-section>
@@ -161,7 +163,7 @@ import AgendaConsultaDialog from './../components/AgendaConsultaDialog.vue'
 import ResultEntryDialog from './../components/ResultEntryDialog.vue'
 import VitalSignsDialog from './../components/VitalSignsDialog.vue'
 
-import { tdc, displayValue, useUserStore } from 'quasar_resaas'
+import { tdc, displayValue, useUserStore, HTTPAuth, url } from 'quasar_resaas'
 
 const route = useRoute()
 const router = useRouter()
@@ -218,6 +220,17 @@ const canOpenRoute = (to) => {
 }
 const canOpenPatient = computed(() => !!pacienteId.value && User.can('view_paciente'))
 
+// the Consultation shortcut: the patient's appointment today moves to attendance
+// when it is waiting (the server decides; nothing to do otherwise), then the consultation opens
+async function startAttendance() {
+  try {
+    await HTTPAuth.post(url({ type: 'u', url: 'health/agendas/start_service/' }), { paciente: pacienteId.value })
+  } catch {
+    // the alert funnel (HTTPAuth interceptor) shows a refusal; the consultation still opens
+  }
+  router.push({ name: 'add_consulta', params: { id: pacienteId.value } })
+}
+
 const actions = computed(() => {
   const params = { id: pacienteId.value }
 
@@ -226,7 +239,7 @@ const actions = computed(() => {
     // subject (the health dashboard, DashBoarde.vue): consultations positive,
     // exam requests warning, prescriptions info, certificates accent,
     // transfers secondary; results, reports and summaries keep their own.
-    { icon: 'health_and_safety', color: 'positive', label: tdc('Consultation'), to: { name: 'add_consulta', params } },
+    { icon: 'health_and_safety', color: 'positive', label: tdc('Consultation'), to: { name: 'add_consulta', params }, startService: true },
     { icon: 'medication', color: 'info', label: tdc('Prescription'), to: { name: 'add_receitamedica', params } },
     { icon: 'assignment', color: 'accent', label: tdc('Certificate'), to: { name: 'add_atestadomedico', params } },
     { icon: 'swap_horiz', color: 'secondary', label: tdc('Transfer Referral'), to: { name: 'add_guiatransferencia', params } },
