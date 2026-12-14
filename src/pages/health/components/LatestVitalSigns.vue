@@ -158,18 +158,45 @@ function qualifiedLabel(key) {
   return label
 }
 
+// the two pressures are one card ("PA 170/99 mmHg"), so they never split across a grid row
+const SEVERITY = ['critical', 'warning', 'attention', 'normal', 'none']
+function worstStatus(statuses) {
+  return [...statuses].sort((a, b) => SEVERITY.indexOf(a?.level ?? 'none') - SEVERITY.indexOf(b?.level ?? 'none'))[0]
+}
+
 const measurements = computed(() => {
   const list = Object.keys(FIELD_LABELS)
-    .filter(key => values.value[key] !== null)
-    .map(key => ({
-      key,
-      label: qualifiedLabel(key),
-      sigla: SIGLAS[key] || qualifiedLabel(key),
-      icon: ICONS[key] || 'sentiment_dissatisfied',
-      value: toDisplay(key, values.value[key]),
-      unit: key === 'dor' ? '/10' : (UNITS[key] || ''),
-      status: vitalStatus(key, values.value)
-    }))
+    .filter(key => {
+      if (key === 'ta_diastolica') return false
+      if (key === 'ta_sistolica') {
+        return values.value.ta_sistolica !== null || values.value.ta_diastolica !== null
+      }
+      return values.value[key] !== null
+    })
+    .map(key => {
+      if (key === 'ta_sistolica') {
+        const sys = values.value.ta_sistolica
+        const dia = values.value.ta_diastolica
+        return {
+          key,
+          label: FIELD_LABELS.ta_sistolica,
+          sigla: SIGLAS.ta_sistolica,
+          icon: ICONS.ta_sistolica || 'bloodtype',
+          value: `${sys !== null ? toDisplay(key, sys) : '-'}/${dia !== null ? toDisplay('ta_diastolica', dia) : '-'}`,
+          unit: UNITS.ta_sistolica || 'mmHg',
+          status: worstStatus([vitalStatus('ta_sistolica', values.value), vitalStatus('ta_diastolica', values.value)])
+        }
+      }
+      return {
+        key,
+        label: qualifiedLabel(key),
+        sigla: SIGLAS[key] || qualifiedLabel(key),
+        icon: ICONS[key] || 'sentiment_dissatisfied',
+        value: toDisplay(key, values.value[key]),
+        unit: key === 'dor' ? '/10' : (UNITS[key] || ''),
+        status: vitalStatus(key, values.value)
+      }
+    })
   const consciousness = rawValue(record.value?.estado_consciencia)
   if (consciousness) {
     const option = CONSCIOUSNESS.find(o => o.value === consciousness)

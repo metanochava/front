@@ -253,6 +253,21 @@
               class="q-mb-md"
             />
 
+            <!-- the appointment's evolution: the time of each step the backend recorded -->
+            <div v-if="isEditMode && evolution" class="q-mb-md" data-test="agenda-evolution">
+              <div class="text-subtitle2 q-mb-xs">{{ tdc('Evolution') }}</div>
+              <q-timeline color="primary" layout="dense">
+                <q-timeline-entry
+                  v-for="step in evolutionSteps"
+                  :key="step.key"
+                  :title="tdc(step.label)"
+                  :subtitle="step.time || tdc('Not yet')"
+                  :icon="step.time ? 'check' : 'radio_button_unchecked'"
+                  :color="step.time ? 'positive' : 'grey-5'"
+                />
+              </q-timeline>
+            </div>
+
             <q-select
               v-if="!immediate"
               v-model="form.estado"
@@ -618,6 +633,19 @@ watch(() => form.medico, (val) => {
 
 // ---------------- MODO EDIÇÃO ----------------
 const loadingEdit = ref(false)
+
+// the timestamps the backend records along the appointment (null = not reached yet)
+const evolution = ref(null)
+const evolutionSteps = computed(() => {
+  const e = evolution.value || {}
+  const hhmm = (iso) => (iso ? new Date(iso).toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' }) : null)
+  return [
+    { key: 'checked_in_at', label: 'Checked in', time: hhmm(e.checked_in_at) },
+    { key: 'service_started_at', label: 'In progress', time: hhmm(e.service_started_at) },
+    { key: 'completed_at', label: 'Completed', time: hhmm(e.completed_at) },
+    { key: 'checked_out_at', label: 'Checked out', time: hhmm(e.checked_out_at) },
+  ]
+})
 const originalHoraInicio = ref(null)
 const originalHoraFim = ref(null)
 
@@ -638,6 +666,12 @@ async function loadForEdit(id) {
     form.consultorio = data.consultorio?.value || data.consultorio?.id || null
     form.data = data.data.replace(/-/g, '/')
     form.estado = data.estado?.value || data.estado
+    evolution.value = {
+      checked_in_at: data.checked_in_at,
+      service_started_at: data.service_started_at,
+      completed_at: data.completed_at,
+      checked_out_at: data.checked_out_at,
+    }
     form.motivo = data.motivo || ''
     form.observacao = data.observacao || ''
 

@@ -7,11 +7,11 @@
     </div>
 
     <div v-else class="column q-gutter-md" data-test="my-health">
-      <!-- HEADER: welcome + the Patient dashboard (saude_patient, rendered by
+      <!-- HEADER: welcome + the Patient dashboard (health_patient, rendered by
            the dashboard engine - its widgets carry their own permissions
            and the backend returns only this patient's data) -->
       <div class="text-h6" data-test="my-health-welcome">{{ tdc('Welcome') }}, {{ summary.patient }}</div>
-      <s-dashboard-renderer name="saude_patient" />
+      <s-dashboard-renderer name="health_patient" />
 
       <!-- SECTIONS -->
       <s-card flat bordered>
