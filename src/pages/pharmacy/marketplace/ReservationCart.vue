@@ -91,7 +91,7 @@
       <s-modal-card :title="tdc('Reserve')" icon="lock" form @close="open = false" @submit="submit">
         <div class="q-gutter-md">
           <s-input dense v-model="contact.name" label="Contact name" autocomplete="name" :rules="[required]" />
-          <s-input dense v-model="contact.phone" type="tel" inputmode="tel" label="Contact phone" autocomplete="tel" :rules="[required]" />
+          <s-phone dense v-model="contact.phone" label="Contact phone" :validators="[required]" />
         </div>
         <template #footer>
           <s-btn flat label="Cancel" @click="open = false">

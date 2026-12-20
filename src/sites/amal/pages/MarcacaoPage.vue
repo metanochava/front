@@ -46,12 +46,11 @@
 
                 <!-- TELEFONE -->
                 <div class="col-md-6 col-12">
-                  <q-input
+                  <s-phone
                     v-model="form.phone"
                     outlined
                     :label="tdc('Phone')"
-                    mask="+258 ## ### ####"
-                    :rules="[v => !!v || tdc('Enter the phone number')]"
+                    :validators="[v => !!v || tdc('Enter the phone number')]"
                   />
                 </div>
 

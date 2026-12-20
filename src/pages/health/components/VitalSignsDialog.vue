@@ -264,7 +264,7 @@
 
       <!-- "Save and print": the print dialog (preview, printer, paper) of the
            record just saved; the page hears "saved" when it closes -->
-      <s-print-dialog v-model="printOpen" document="saude.vital_signs" :object-id="printId" />
+      <s-print-dialog v-model="printOpen" document="saude.vital_signs" :object-id="printId" fullscreen />
 
       <template #footer>
         <s-btn flat :label="tdc('Cancel')" @click="open = false">

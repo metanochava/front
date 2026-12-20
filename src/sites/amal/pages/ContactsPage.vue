@@ -43,11 +43,9 @@
                   class="q-mb-sm"
                 />
 
-                <s-input
+                <s-phone
                   v-model="form.phone"
                   label="Phone"
-                  type="tel"
-                  maxlength="30"
                   :error="errors.phone"
                   class="q-mb-sm"
                 />
