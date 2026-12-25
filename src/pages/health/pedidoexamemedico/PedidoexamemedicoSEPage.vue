@@ -42,8 +42,8 @@
       <div class="col-md-8 col-sm-12 col-xs-12">
         <div class="q-pa-md col-12">
 
-          <!-- three tabs: the whole catalogue, the Entity's favourite exams
-               and the exam sets (the clinic's and the user's own) -->
+          <!-- three tabs: the exam sets first (the clinic's and the user's own),
+               the whole catalogue and the Entity's favourite exams -->
           <q-tabs
             v-model="leftTab"
             dense
@@ -54,16 +54,16 @@
             class="q-mb-sm"
             data-test="exam-tabs"
           >
+            <q-tab v-if="can.listSets" name="sets" icon="playlist_add" :label="tdc('Exam sets')" data-test="exam-tab-sets">
+              <q-badge color="primary" floating :label="setsCount" />
+              <s-tooltip>{{ tdc('Sets of exams added in one click') }}</s-tooltip>
+            </q-tab>
             <q-tab name="general" icon="science" :label="tdc('General')" data-test="exam-tab-general">
               <s-tooltip>{{ tdc('The whole exam catalogue') }}</s-tooltip>
             </q-tab>
             <q-tab v-if="can.listFavourites" name="favourites" icon="star" :label="tdc('Favourites')" data-test="exam-tab-favourites">
               <q-badge color="amber-8" floating :label="favouriteEntries.length" />
               <s-tooltip>{{ tdc('The clinic\'s favourite exams') }}</s-tooltip>
-            </q-tab>
-            <q-tab v-if="can.listSets" name="sets" icon="playlist_add" :label="tdc('Exam sets')" data-test="exam-tab-sets">
-              <q-badge color="primary" floating :label="setsCount" />
-              <s-tooltip>{{ tdc('Sets of exams added in one click') }}</s-tooltip>
             </q-tab>
           </q-tabs>
 
@@ -475,7 +475,7 @@ const can = computed(() => ({
 }))
 
 const examSets = ref(null)
-const leftTab = ref('general')
+const leftTab = ref(can.value.listSets ? 'sets' : 'general')
 const setsCount = ref(0)
 
 // "Save as exam set": the sets tab (where the set will show), then its dialog
