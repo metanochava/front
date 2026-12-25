@@ -13,7 +13,7 @@
         <s-btn round dense flat color="grey-8" icon="edit" :disable="!selected" data-test="explorer-rename" @click="$emit('rename')">
           <s-tooltip>{{ tdc('Rename') }}</s-tooltip>
         </s-btn>
-        <s-btn round dense flat color="negative" icon="delete" :disable="!selected" data-test="explorer-delete" @click="$emit('delete')">
+        <s-btn round dense flat color="negative" icon="delete" :disable="!selected || !canDelete" data-test="explorer-delete" @click="$emit('delete')">
           <s-tooltip>{{ tdc('Delete') }}</s-tooltip>
         </s-btn>
         <s-btn round dense flat color="primary" icon="refresh" data-test="explorer-refresh" @click="$emit('refresh')">
@@ -105,6 +105,11 @@ import { tdc } from 'quasar_resaas'
 import { computed, ref } from 'vue'
 
 const props = defineProps({
+  // whether the selected item may be deleted (resultDeletePolicy.js)
+  canDelete: {
+    type: Boolean,
+    default: true
+  },
   selected: {
     type: Object,
     default: null

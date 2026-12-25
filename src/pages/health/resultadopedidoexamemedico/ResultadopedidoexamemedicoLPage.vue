@@ -44,6 +44,7 @@
         v-model:view="view"
         v-model:layout="layout"
         :selected="selected"
+        :can-delete="canDeleteResult(selected, User)"
         @new-folder="dialogs.folder = true"
         @upload="dialogs.upload = true"
         @rename="renameSelected"
@@ -151,6 +152,7 @@ import ResultsDataView from './../components/ResultsDataView.vue'
 import FolderDialog from './../components/FolderDialog.vue'
 import UploadDialog from './../components/UploadDialog.vue'
 import FilePreviewDialog from './../components/FilePreviewDialog.vue'
+import { canDeleteResult } from './../components/resultDeletePolicy'
 
 import { usePedidoexamemedicoStore } from './../pedidoexamemedico/pedidoexamemedicoStore'
 import { useResultadopedidoexamemedicoStore } from './resultadopedidoexamemedicoStore'

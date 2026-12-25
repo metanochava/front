@@ -109,6 +109,16 @@
         <!-- actions of THIS exam (one card per exam, inside the scrolling list) -->
         <q-card-actions align="right">
           <s-btn
+            v-if="canDelete(item)"
+            flat
+            color="negative"
+            icon="delete"
+            :label="tdc('Delete result')"
+            :loading="running === `delete-${item.id}`"
+            data-test="result-delete"
+            @click="confirmDelete(item)"
+          />
+          <s-btn
             flat
             color="primary"
             icon="edit_note"
@@ -169,7 +179,8 @@
 // Validating and releasing have their own permissions and are offered only in
 // the state the backend accepts them; the backend enforces both (403 / 409).
 import { computed, reactive, ref, watch } from 'vue'
-import { tdc, url, HTTPAuth, useUserStore } from 'quasar_resaas'
+import { tdc, url, HTTPAuth, sDialog, useUserStore } from 'quasar_resaas'
+import { canDeleteResult } from '../components/resultDeletePolicy'
 import { usePedidoexamemedicoStore } from './../pedidoexamemedico/pedidoexamemedicoStore.js'
 import ExamResultDialog from '../components/ExamResultDialog.vue'
 import ResultValuesCard from '../components/ResultValuesCard.vue'
@@ -332,6 +343,31 @@ const LIFECYCLE = {
 function canRun (action, item) {
   const result = item.resultado
   return !!result?.id && LIFECYCLE[action](result) && User.can(`${action}_resultadoexamemedico`)
+}
+
+// a result entered by mistake: the user's own, while it is not validated
+function canDelete (item) {
+  const result = item.resultado
+  return canDeleteResult(result, User)
+}
+
+function confirmDelete (item) {
+  sDialog({
+    title: tdc('Delete result'),
+    message: `${tdc('Delete the result of this exam?')} ${item.exame?.label || ''}`,
+    cancel: { flat: true, noCaps: true, label: tdc('Cancel') },
+    ok: { color: 'negative', noCaps: true, label: tdc('Delete') },
+  }).onOk(() => deleteResult(item))
+}
+
+async function deleteResult (item) {
+  running.value = `delete-${item.id}`
+  try {
+    await HTTPAuth.delete(url({ type: 'u', url: `health/resultadoexamemedicos/${item.resultado.id}/` }))
+    await reload()
+  } finally {
+    running.value = null
+  }
 }
 
 async function runResultAction (item, action) {
