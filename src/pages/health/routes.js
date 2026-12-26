@@ -24,6 +24,7 @@ import { myHealthRoutes } from './myhealth/myHealthRoutes'
 import { horariomedicoRoutes } from './horariomedico/horariomedicoRoutes'
 import { medicoRoutes } from './medico/medicoRoutes'
 import { billingRoutes } from './billing/billingRoutes'
+import { receptionqueueRoutes } from './receptionqueue/receptionqueueRoutes'
 
 export let saudeRoutes = [
   {
@@ -115,4 +116,5 @@ export let saudeRoutes = [
   ...horariomedicoRoutes,
   ...medicoRoutes,
   ...billingRoutes,
+  ...receptionqueueRoutes,
 ]

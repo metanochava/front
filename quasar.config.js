@@ -204,7 +204,7 @@ self.addEventListener('activate', (event) => {
     devServer: {
       host: '0.0.0.0',
       port: 9000,
-      allowedHosts: ['.dev.mytech.co.mz', 'saude.teste.mytech.co.mz', 'metano.mytech.co.mz', 'metano.metano.cc', 'metano.metanochavana.link'],
+      allowedHosts: ['.dev.mytech.co.mz', 'metano.mytech.co.mz', 'metano.metano.cc', 'metano.metanochavana.link'],
     },
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-file#framework
